@@ -7,7 +7,7 @@ with a planner that tells you what to do today and links the exact material for 
 and how deep, the daily structure, week by week, mock interviews with Claude and Codex, and when
 to apply.
 
-**Planner:** run `webapp\start.bat` (local) or open the GitHub Pages copy. Go to **Today**, work
+**Planner:** double-click `Start Planner.bat` (local) or open the GitHub Pages copy. Go to **Today**, work
 the sessions top to bottom, tick each one. **Skip this day** moves the rest of the plan by a day.
 
 ## What is here

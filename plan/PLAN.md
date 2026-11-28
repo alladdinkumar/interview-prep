@@ -8,7 +8,7 @@ senior backend / SWE role or a lead SDET / performance role at a product company
 about 7.5 hours, then a Friday of mocks and review. 42 days, 204 sessions, **all of NeetCode 150** (Python, with the
 hardest of each day rewritten in C++) plus 25 unseen problems in week 6, 30 system designs, 20 LLD / machine-coding sessions, 32 scheduled mocks.
 
-**Planner:** `webapp\start.bat` locally, or the GitHub Pages copy. Open **Today**, do the
+**Planner:** double-click `Start Planner.bat` locally, or the GitHub Pages copy. Open **Today**, do the
 sessions top to bottom, tick each. Behind? **Skip this day** moves the rest of the plan by a day.
 
 ---
