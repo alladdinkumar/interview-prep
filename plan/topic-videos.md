@@ -47,7 +47,6 @@ topic with `python webapp/tools/build_videos.py <id>`; delete a row if a video t
 | AL-5 | TbbSJrY5GqQ | Apna College | Binary Search Algorithm - Iterative and Recursive Method / [Theory + Code] with Example |
 | AL-5 | 0Hwpzd-bSck | Coder Army | Lecture 22: Binary Search with Theory and Code |
 | AL-5 | C46QfTjVCNU | Jenny's Lectures CS IT | 7.1 Linear Search Algorithm / Linear Search in C / Data Structures Tutorials |
-| AL-5 | ZT8447mEGEA | CodeMade | 08 loop invariants and binary search york university |
 | AL-6 | x_3FKTDkGT8 | Jenny's Lectures CS IT | C_62 Strings in C - part 1 / C programming tutorials |
 | AL-6 | MOSjYaVymcU | Apna College | Strings & Character Arrays in C++  -  Part 1 / DSA Placement Series |
 | AL-6 | lPied7jsfkQ | Gate Smashers | Encoding Schemes / ASCII, ISCII & Unicode / CBSE Class XI |

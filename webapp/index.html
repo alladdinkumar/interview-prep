@@ -100,6 +100,8 @@
   .subtick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
   .problem.is-done h4, .topic.is-done > summary { opacity: .6; }
   .topic > summary .subtick { margin-right: 8px; vertical-align: middle; }
+  .mins { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .daypct .hrs { color: var(--muted); font-size: .95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
   .notice { border-left: 4px solid var(--today); background: var(--surface); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
   .notice.catchup { border-left-color: var(--missed); }
@@ -378,17 +380,56 @@
   // A session's sub-items are its problems and topics; each can be ticked on its own.
   const subIds = (t) => [...t.problems, ...t.topics].map((k) => `${t.id}.${k}`);
   const subDone = (t, sid) => !!(state.done[t.id] || state.done[sid]);
-  function taskFrac(t) {
-    if (state.done[t.id]) return 1;
-    const subs = subIds(t);
-    return subs.length ? subs.filter((x) => state.done[x]).length / subs.length : 0;
+  // Minutes per item, from real work:
+  //   problem = solve cap (Easy 20, Medium 25, Hard 35) + the first solution video's length
+  //   topic   = the first lecture's length (the others are alternatives) + 10 min of questions
+  // Whatever the slot holds beyond its items (C++ rewrites, a design on paper, a mock) is the
+  // session's own work, done when the session itself is ticked. A session with no items is its slot.
+  const CAP = { Easy: 20, Medium: 25, Hard: 35 }, QUESTIONS_MIN = 10;
+  const vidMin = (v) => (v && v.seconds ? v.seconds / 60 : 0);
+  function problemParts(k) {
+    const p = state.plan.problems[k] || {};
+    return { solve: CAP[p.difficulty] || 25, video: vidMin((p.videos || [])[0]) };
   }
+  function topicParts(t, tid) {
+    const topic = state.plan.topics[tid] || { lectures: [] };
+    const cut = (t.deal || {})[tid] || { lidx: [] };
+    const first = cut.lidx.length ? topic.lectures[cut.lidx[0]] : topic.lectures[0];
+    return { video: vidMin(first), questions: QUESTIONS_MIN };
+  }
+  function slotMinutes(t) {
+    const m = String(t.time || "").match(/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/);
+    return m ? Math.max(0, (+m[3] * 60 + +m[4]) - (+m[1] * 60 + +m[2])) : 60;
+  }
+  const minsCache = new Map();
+  function itemMinutes(t) {
+    if (minsCache.has(t.id)) return minsCache.get(t.id);
+    const slot = slotMinutes(t), out = {}, parts = {};
+    for (const k of t.problems) { const x = problemParts(k); parts[`${t.id}.${k}`] = x; out[`${t.id}.${k}`] = x.solve + x.video; }
+    for (const k of t.topics) { const x = topicParts(t, k); parts[`${t.id}.${k}`] = x; out[`${t.id}.${k}`] = x.video + x.questions; }
+    const items = Object.values(out).reduce((a, m) => a + m, 0);
+    const own = Math.max(0, slot - items);
+    const r = { total: items + own, items: out, parts, own };
+    minsCache.set(t.id, r);
+    return r;
+  }
+  function taskDoneMinutes(t) {
+    const { total, items } = itemMinutes(t);
+    if (state.done[t.id]) return total;
+    return Object.entries(items).reduce((a, [sid, m]) => a + (state.done[sid] ? m : 0), 0);
+  }
+  const taskFrac = (t) => { const tot = itemMinutes(t).total; return tot ? taskDoneMinutes(t) / tot : (state.done[t.id] ? 1 : 0); };
+  const fmtMin = (m) => { m = Math.round(m); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`; };
+  const fmtH = (m) => `${(Math.round(m / 6) / 10).toString()} h`;
   const dayStats = (day) => {
     const subs = day.tasks.flatMap((t) => subIds(t).map((x) => [t, x]));
+    const mins = day.tasks.reduce((a, t) => a + itemMinutes(t).total, 0);
+    const doneMins = day.tasks.reduce((a, t) => a + taskDoneMinutes(t), 0);
     return {
       total: day.tasks.length,
       done: day.tasks.filter((t) => state.done[t.id]).length,
-      pct: day.tasks.length ? Math.round((day.tasks.reduce((a, t) => a + taskFrac(t), 0) / day.tasks.length) * 100) : 0,
+      pct: mins ? Math.round((doneMins / mins) * 100) : 0,
+      mins, doneMins,
       items: subs.length, itemsDone: subs.filter(([t, x]) => subDone(t, x)).length,
     };
   };
@@ -412,7 +453,8 @@
   function chip(l) {
     if (l.kind === "text") return `<span class="chip">${esc(l.label)}</span>`;
     if (l.kind === "file") return `<button type="button" class="chip file" data-open="${esc(l.path)}" title="Edit ${esc(l.path)}">${ICONS.file}${esc(l.label)}</button>`;
-    return `<a class="chip ${l.kind}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${ICONS[l.kind] || ""}${esc(l.label)}</a>`;
+    const len = l.seconds ? ` · ${fmtMin(l.seconds / 60)}` : "";
+    return `<a class="chip ${l.kind}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${ICONS[l.kind] || ""}${esc(l.label)}${len}</a>`;
   }
   function problemChip(key) {
     const p = state.plan.problems[key];
@@ -496,7 +538,7 @@
     const vids = (p.videos || []).map(chip).join("");
     const sid = `${task.id}.${key}`, on = subDone(task, sid);
     return `<div class="problem${on ? " is-done" : ""}">
-      <h4><label class="subtick"><input type="checkbox" data-sub="${sid}" data-parent="${task.id}" ${on ? "checked" : ""} ${canWrite() ? "" : "disabled"} aria-label="Mark ${esc(p.key)} done"><span></span></label><span class="pid">${esc(p.key)}</span>${esc(p.title)}<span class="badge ${esc(p.difficulty)}">${esc(p.difficulty)}</span>${p.premium ? '<span class="badge">Premium on LeetCode</span>' : ""}</h4>
+      <h4><label class="subtick"><input type="checkbox" data-sub="${sid}" data-parent="${task.id}" ${on ? "checked" : ""} ${canWrite() ? "" : "disabled"} aria-label="Mark ${esc(p.key)} done"><span></span></label><span class="pid">${esc(p.key)}</span>${esc(p.title)}<span class="badge ${esc(p.difficulty)}">${esc(p.difficulty)}</span><span class="mins">${(() => { const x = itemMinutes(task).parts[sid] || { solve: 0, video: 0 }; return `${fmtMin(x.solve + x.video)}${x.video ? ` (${fmtMin(x.solve)} solve + ${fmtMin(x.video)} video)` : ""}`; })()}</span>${p.premium ? '<span class="badge">Premium on LeetCode</span>' : ""}</h4>
       <div class="links">${solve}</div>
       ${vids ? `<div class="grp"><h5>Solution videos — watch after an honest attempt</h5><div class="links rows">${vids}</div></div>` : ""}
     </div>`;
@@ -517,7 +559,7 @@
     const summary = `${lectures.length} videos${cut.rewatch ? " (rewatch)" : ""} · ${cut.practice.length + topic.practiceLinks.length} practice · ${topic.questions.length} questions`;
     const sid = `${task.id}.${tid}`, on = subDone(task, sid);
     return `<details class="topic${on ? " is-done" : ""}"${open ? " open" : ""}>
-      <summary><label class="subtick"><input type="checkbox" data-sub="${sid}" data-parent="${task.id}" ${on ? "checked" : ""} ${canWrite() ? "" : "disabled"} aria-label="Mark ${esc(tid)} done"><span></span></label><span class="tid">${esc(tid)}</span>${esc(topic.short)}<span class="tsum">${summary}</span></summary>
+      <summary><label class="subtick"><input type="checkbox" data-sub="${sid}" data-parent="${task.id}" ${on ? "checked" : ""} ${canWrite() ? "" : "disabled"} aria-label="Mark ${esc(tid)} done"><span></span></label><span class="tid">${esc(tid)}</span>${esc(topic.short)}<span class="tsum">${summary} · <span class="mins">${(() => { const x = itemMinutes(task).parts[sid] || { video: 0, questions: 0 }; return `${fmtMin(x.video + x.questions)} (${x.video ? `${fmtMin(x.video)} lecture + ` : ""}${fmtMin(x.questions)} questions)`; })()}</span></span></summary>
       <div class="topicbody">
         ${topic.name !== topic.short ? `<p class="tfull">${esc(topic.name)}</p>` : ""}
         ${lectures.length ? `<div><h5>Watch — ${lectures.length} ${cut.rewatch ? "lectures (seen before on this topic; rewatch the one that did not land)" : "lectures"}</h5><div class="links rows">${lectures.map(chip).join("")}</div></div>`
@@ -533,10 +575,10 @@
 
   function renderOverall() {
     let total = 0, done = 0;
-    let frac = 0;
-    for (const d of state.plan.days) { const s = dayStats(d); total += s.total; done += s.done; frac += d.tasks.reduce((a, t) => a + taskFrac(t), 0); }
-    const pct = total ? Math.round((frac / total) * 100) : 0;
-    $("overallText").textContent = `${done} of ${total} sessions (${pct}%)`;
+    let mins = 0, doneMins = 0;
+    for (const d of state.plan.days) { const s = dayStats(d); total += s.total; done += s.done; mins += s.mins; doneMins += s.doneMins; }
+    const pct = mins ? Math.round((doneMins / mins) * 100) : 0;
+    $("overallText").textContent = `${done} of ${total} sessions · ${fmtH(doneMins)} of ${fmtH(mins)} (${pct}%)`;
     $("overallBar").style.width = pct + "%";
   }
 
@@ -546,9 +588,9 @@
     const phase = P.phases.find((p) => p.number === day.phase);
     const week = phase.weeks.find((w) => w.number === day.week);
     const date = dateOfDay(day);
-    const { total, done, pct, items, itemsDone } = dayStats(day);
-    $("dayPct").innerHTML = `<strong>${pct}%</strong><span class="track"><i style="width:${pct}%"></i></span>`;
-    $("dayPct").setAttribute("aria-label", `${pct}% of this day done`);
+    const { total, done, pct, items, itemsDone, mins, doneMins } = dayStats(day);
+    $("dayPct").innerHTML = `<strong>${pct}%</strong><span class="hrs">${fmtH(doneMins)} of ${fmtH(mins)} · ${fmtH(mins - doneMins)} left</span><span class="track"><i style="width:${pct}%"></i></span>`;
+    $("dayPct").setAttribute("aria-label", `${pct}% of this day done, ${fmtH(doneMins)} of ${fmtH(mins)}`);
     $("dayNum").textContent = `Day ${day.dayNumber}`;
     $("dayDate").textContent = fmtDate(date);
     $("dayWeek").textContent = `Week ${day.week} of ${P.totalWeeks} — ${week.title}. Phase ${phase.number}: ${phase.title}.`;
@@ -580,7 +622,7 @@
       return `<li class="session${checked ? " is-done" : ""}">
         <label class="tick"><input type="checkbox" data-task="${task.id}" ${checked ? "checked" : ""} ${canWrite() ? "" : "disabled"} aria-label="Mark ${esc(task.slot)} done"><span></span></label>
         <div>
-          <p class="when"><strong>${esc(task.slot)}</strong> ${esc(task.time)}</p>
+          <p class="when"><strong>${esc(task.slot)}</strong> ${esc(task.time)} <span class="mins">· ${fmtMin(taskDoneMinutes(task))} of ${fmtMin(itemMinutes(task).total)} done${itemMinutes(task).own && (task.problems.length || task.topics.length) ? ` · includes ${fmtMin(itemMinutes(task).own)} of own work — tick the session when it is done` : ""}</span></p>
           <p class="focus">${md(task.focus)}</p>
           ${task.outputText ? `<div class="required"><strong>Record</strong>${md(task.outputText)}</div>` : ""}
           ${links ? `<div class="links">${links}</div>` : ""}
@@ -644,7 +686,7 @@
     if (!task) return;
     const subs = subIds(task), changes = [[sid, done]];
     if (done) {
-      if (!state.done[parentId] && subs.every((x) => x === sid || state.done[x])) changes.push([parentId, true]);
+      if (!state.done[parentId] && !itemMinutes(task).own && subs.every((x) => x === sid || state.done[x])) changes.push([parentId, true]);
     } else if (state.done[parentId]) {
       changes.push([parentId, false]);
       for (const x of subs) if (x !== sid && !state.done[x]) changes.push([x, true]);

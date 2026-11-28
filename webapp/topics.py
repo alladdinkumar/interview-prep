@@ -16,6 +16,7 @@ filed "AVL rotations" under an English-grammar topic because both said "rotation
 Standard library only. Touches nothing outside plan/.
 """
 
+import json
 import re
 from pathlib import Path
 from urllib.parse import quote_plus
@@ -150,6 +151,12 @@ def load_problems():
     return problems
 
 
+def load_durations():
+    """Video id -> seconds, from plan/video-durations.json (webapp/tools/video_durations.py)."""
+    f = PLAN / "video-durations.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def _read_videos(name):
     videos = {}
     for line in _lines(name):
@@ -217,6 +224,7 @@ def build_catalogue():
     for p in problems.values():
         by_topic.setdefault(p["topic"], []).append(p["key"])
 
+    durations = load_durations()
     catalogue = {}
     for tid, t in curriculum.items():
         entry = dict(t)
@@ -224,7 +232,7 @@ def build_catalogue():
         entry["short"] = short_name(t["name"])
         entry["lectures"] = [
             {"label": f"{v['channel']} — {v['title']}", "url": WATCH.format(v["id"]),
-             "kind": "video", "video": True}
+             "kind": "video", "video": True, "seconds": durations.get(v["id"], 0)}
             for v in videos.get(tid, [])
         ]
         entry["search"] = {"label": f'YouTube: "{entry["phrase"]}"',
@@ -251,7 +259,7 @@ def build_catalogue():
     for key, p in problems.items():
         p["videos"] = [
             {"label": f"{v['channel']} — {v['title']}", "url": WATCH.format(v["id"]),
-             "kind": "video", "video": True}
+             "kind": "video", "video": True, "seconds": durations.get(v["id"], 0)}
             for v in pvideos.get(key, [])
         ]
     return catalogue, problems
