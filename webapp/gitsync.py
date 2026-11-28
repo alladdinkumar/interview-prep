@@ -13,6 +13,7 @@ Set PREP_NO_SYNC=1 to turn the whole thing off.
 
 import os
 import subprocess
+from pathlib import Path
 import threading
 
 PUSH_DELAY = 10.0  # seconds of quiet before committing a burst of ticks
@@ -78,13 +79,17 @@ def _push_now():
     global _last_error
     with _lock:
         try:
-            if not _git("status", "--porcelain", "--", *PLANNER_PATHS).stdout.strip():
+            # Only paths with changes: git rejects the whole command over one pathspec it
+            # knows nothing about (a missing or empty folder).
+            paths = [p for p in PLANNER_PATHS
+                     if (Path(_root) / p).exists() and _git("status", "--porcelain", "--", p).stdout.strip()]
+            if not paths:
                 return
             # Only what the planner itself writes. Never "add -A": the remote is public and
             # anything else in the folder (resume, keys, scratch files) must stay local.
-            _git("add", "--", *PLANNER_PATHS)
+            _git("add", "--", *paths)
             message = "planner: progress and log updates from the local planner"
-            commit = _git("commit", "-m", message, "--", *PLANNER_PATHS)
+            commit = _git("commit", "-m", message, "--", *paths)
             if commit.returncode != 0 and "nothing to commit" not in commit.stdout:
                 _last_error = (commit.stderr or commit.stdout).strip()
                 print(f"[git] commit failed: {_last_error}")

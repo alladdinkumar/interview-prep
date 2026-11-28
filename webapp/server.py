@@ -439,7 +439,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/progress":
             tid, done = payload.get("id"), payload.get("done")
-            if not isinstance(tid, str) or not re.fullmatch(r"w\d+-[A-Za-z]{3}-[0-9A-Za-z]+", tid):
+            if not isinstance(tid, str) or not re.fullmatch(r"w\d+-[A-Za-z]{3}-[0-9A-Za-z]+(\.(?:LC|DS|AL|LD|SD|BH|IC|CS|QA|AI)-\d+)?", tid):
                 self.send_json({"error": "Invalid task id"}, 400)
                 return
             with WRITE_LOCK:
@@ -506,7 +506,7 @@ def main():
     print(gitsync.init(ROOT))
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     url = f"http://{HOST}:{PORT}"
-    print(f"Google prep planner running at {url}  (Ctrl+C to stop)")
+    print(f"Interview prep planner running at {url}  (Ctrl+C to stop)")
     if "--no-browser" not in sys.argv:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:

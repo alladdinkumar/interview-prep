@@ -88,6 +88,18 @@
   .jump { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: .9rem; color: var(--muted); }
   .jump input { width: 5.5em; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
   .dayprogress { color: var(--muted); font-size: .95rem; margin: 4px 0 18px; }
+  .daypct { display: flex; align-items: center; gap: 12px; margin: 4px 0 6px; }
+  .daypct strong { font-size: 1.4rem; min-width: 3.2em; }
+  .daypct .track { flex: 1; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+  .daypct .track i { display: block; height: 100%; background: var(--done); transition: width .2s; }
+  .subtick { position: relative; display: inline-block; width: 22px; height: 22px; flex: none; align-self: center; }
+  .subtick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .subtick span { position: absolute; inset: 0; border: 2px solid var(--muted); border-radius: 5px; background: var(--surface); pointer-events: none; display: grid; place-items: center; }
+  .subtick input:checked + span { background: var(--done); border-color: var(--done); }
+  .subtick input:checked + span::after { content: ""; width: 9px; height: 5px; border: 2.5px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+  .subtick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .problem.is-done h4, .topic.is-done > summary { opacity: .6; }
+  .topic > summary .subtick { margin-right: 8px; vertical-align: middle; }
 
   .notice { border-left: 4px solid var(--today); background: var(--surface); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
   .notice.catchup { border-left-color: var(--missed); }
@@ -250,6 +262,7 @@
       <button class="btn primary" id="progressBtn" type="button">Save daily progress</button>
       <label class="jump">Go to day <input id="jumpInput" type="number" min="1" inputmode="numeric"></label>
     </div>
+    <div class="daypct" id="dayPct" role="img"></div>
     <p class="dayprogress" id="dayProgress"></p>
     <div class="setup" id="setupBanner" hidden>
       <p><strong>Read-only.</strong> Add a GitHub token to tick sessions, edit notes and change the schedule from this device.</p>
@@ -362,7 +375,23 @@
   const canWrite = () => backend && backend.canWrite();
 
   // ---- status -----------------------------------------------------------
-  const dayStats = (day) => ({ total: day.tasks.length, done: day.tasks.filter((t) => state.done[t.id]).length });
+  // A session's sub-items are its problems and topics; each can be ticked on its own.
+  const subIds = (t) => [...t.problems, ...t.topics].map((k) => `${t.id}.${k}`);
+  const subDone = (t, sid) => !!(state.done[t.id] || state.done[sid]);
+  function taskFrac(t) {
+    if (state.done[t.id]) return 1;
+    const subs = subIds(t);
+    return subs.length ? subs.filter((x) => state.done[x]).length / subs.length : 0;
+  }
+  const dayStats = (day) => {
+    const subs = day.tasks.flatMap((t) => subIds(t).map((x) => [t, x]));
+    return {
+      total: day.tasks.length,
+      done: day.tasks.filter((t) => state.done[t.id]).length,
+      pct: day.tasks.length ? Math.round((day.tasks.reduce((a, t) => a + taskFrac(t), 0) / day.tasks.length) * 100) : 0,
+      items: subs.length, itemsDone: subs.filter(([t, x]) => subDone(t, x)).length,
+    };
+  };
   function dayStatus(day) {
     const { total, done } = dayStats(day);
     if (total && done === total) return "done";
@@ -465,8 +494,9 @@
       ? `<a class="chip practice" href="${esc(p.alt)}" target="_blank" rel="noopener noreferrer">${ICONS.practice}Solve free on LintCode</a><a class="chip" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">LeetCode (Premium)</a>`
       : `<a class="chip practice" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${ICONS.practice}Solve on LeetCode</a>`;
     const vids = (p.videos || []).map(chip).join("");
-    return `<div class="problem">
-      <h4><span class="pid">${esc(p.key)}</span>${esc(p.title)}<span class="badge ${esc(p.difficulty)}">${esc(p.difficulty)}</span>${p.premium ? '<span class="badge">Premium on LeetCode</span>' : ""}</h4>
+    const sid = `${task.id}.${key}`, on = subDone(task, sid);
+    return `<div class="problem${on ? " is-done" : ""}">
+      <h4><label class="subtick"><input type="checkbox" data-sub="${sid}" data-parent="${task.id}" ${on ? "checked" : ""} ${canWrite() ? "" : "disabled"} aria-label="Mark ${esc(p.key)} done"><span></span></label><span class="pid">${esc(p.key)}</span>${esc(p.title)}<span class="badge ${esc(p.difficulty)}">${esc(p.difficulty)}</span>${p.premium ? '<span class="badge">Premium on LeetCode</span>' : ""}</h4>
       <div class="links">${solve}</div>
       ${vids ? `<div class="grp"><h5>Solution videos — watch after an honest attempt</h5><div class="links rows">${vids}</div></div>` : ""}
     </div>`;
@@ -485,8 +515,9 @@
     const notes = topic.notes ? chip({ label: topic.notes.split("/").pop(), path: topic.notes, kind: "file" }) : "";
     const qs = topic.questions.map((q) => `<li>${esc(q)}</li>`).join("");
     const summary = `${lectures.length} videos${cut.rewatch ? " (rewatch)" : ""} · ${cut.practice.length + topic.practiceLinks.length} practice · ${topic.questions.length} questions`;
-    return `<details class="topic"${open ? " open" : ""}>
-      <summary><span class="tid">${esc(tid)}</span>${esc(topic.short)}<span class="tsum">${summary}</span></summary>
+    const sid = `${task.id}.${tid}`, on = subDone(task, sid);
+    return `<details class="topic${on ? " is-done" : ""}"${open ? " open" : ""}>
+      <summary><label class="subtick"><input type="checkbox" data-sub="${sid}" data-parent="${task.id}" ${on ? "checked" : ""} ${canWrite() ? "" : "disabled"} aria-label="Mark ${esc(tid)} done"><span></span></label><span class="tid">${esc(tid)}</span>${esc(topic.short)}<span class="tsum">${summary}</span></summary>
       <div class="topicbody">
         ${topic.name !== topic.short ? `<p class="tfull">${esc(topic.name)}</p>` : ""}
         ${lectures.length ? `<div><h5>Watch — ${lectures.length} ${cut.rewatch ? "lectures (seen before on this topic; rewatch the one that did not land)" : "lectures"}</h5><div class="links rows">${lectures.map(chip).join("")}</div></div>`
@@ -502,8 +533,9 @@
 
   function renderOverall() {
     let total = 0, done = 0;
-    for (const d of state.plan.days) { const s = dayStats(d); total += s.total; done += s.done; }
-    const pct = total ? Math.round((done / total) * 100) : 0;
+    let frac = 0;
+    for (const d of state.plan.days) { const s = dayStats(d); total += s.total; done += s.done; frac += d.tasks.reduce((a, t) => a + taskFrac(t), 0); }
+    const pct = total ? Math.round((frac / total) * 100) : 0;
     $("overallText").textContent = `${done} of ${total} sessions (${pct}%)`;
     $("overallBar").style.width = pct + "%";
   }
@@ -514,11 +546,13 @@
     const phase = P.phases.find((p) => p.number === day.phase);
     const week = phase.weeks.find((w) => w.number === day.week);
     const date = dateOfDay(day);
-    const { total, done } = dayStats(day);
+    const { total, done, pct, items, itemsDone } = dayStats(day);
+    $("dayPct").innerHTML = `<strong>${pct}%</strong><span class="track"><i style="width:${pct}%"></i></span>`;
+    $("dayPct").setAttribute("aria-label", `${pct}% of this day done`);
     $("dayNum").textContent = `Day ${day.dayNumber}`;
     $("dayDate").textContent = fmtDate(date);
     $("dayWeek").textContent = `Week ${day.week} of ${P.totalWeeks} — ${week.title}. Phase ${phase.number}: ${phase.title}.`;
-    $("dayProgress").textContent = `${done} of ${total} sessions done · planned as ${WEEKDAY_LONG[day.weekday]}${WEEKDAY_LONG[day.weekday] !== fmtDate(date).split(",")[0] ? " (moved by skipped days)" : ""}.`;
+    $("dayProgress").textContent = `${done} of ${total} sessions done${items ? ` · ${itemsDone} of ${items} problems and topics ticked` : ""} · planned as ${WEEKDAY_LONG[day.weekday]}${WEEKDAY_LONG[day.weekday] !== fmtDate(date).split(",")[0] ? " (moved by skipped days)" : ""}.`;
     $("prevBtn").disabled = state.index === 0;
     $("nextBtn").disabled = state.index === days.length - 1;
     $("skipBtn").disabled = !canWrite();
@@ -560,8 +594,8 @@
     $("weekTitle").textContent = `Week ${day.week}`;
     $("weekStrip").innerHTML = weekDays.map((d) => {
       const s = dayStats(d);
-      return `<button type="button" data-goto="${d.dayNumber}" ${d.dayNumber === day.dayNumber ? 'aria-current="date"' : ""} aria-label="Day ${d.dayNumber}, ${fmtShort(dateOfDay(d))}, ${s.done} of ${s.total} done">
-        <span class="d">${esc(fmtShort(dateOfDay(d)))}</span><span class="n">${d.dayNumber}</span><span class="bar"><i style="width:${s.total ? (s.done / s.total) * 100 : 0}%"></i></span></button>`;
+      return `<button type="button" data-goto="${d.dayNumber}" ${d.dayNumber === day.dayNumber ? 'aria-current="date"' : ""} aria-label="Day ${d.dayNumber}, ${fmtShort(dateOfDay(d))}, ${s.pct}% done">
+        <span class="d">${esc(fmtShort(dateOfDay(d)))}</span><span class="n">${d.dayNumber}</span><span class="bar"><i style="width:${s.pct}%"></i></span></button>`;
     }).join("");
     const wk = weekDays.reduce((a, d) => { const s = dayStats(d); return [a[0] + s.done, a[1] + s.total]; }, [0, 0]);
     $("weekMeta").textContent = `${wk[0]} of ${wk[1]} sessions done this week. ${week.meta.replace(/\*\*/g, "").replace(/\s\|\s/g, " · ")}`;
@@ -602,20 +636,36 @@
   // ---- ticking ----------------------------------------------------------
   let pending = 0;
   function setSave(text, error) { $("saveState").textContent = text; $("saveState").classList.toggle("error", !!error); }
-  async function toggleTask(id, done) {
-    const prev = state.done[id];
-    if (done) state.done[id] = new Date().toISOString(); else delete state.done[id];
+  function toggleTask(id, done) { return applyTicks([[id, done]]); }
+  // Ticking a problem or topic. Ticking the last one also ticks its session; unticking one
+  // inside a finished session unticks the session but keeps the other items ticked.
+  function toggleSub(sid, parentId, done) {
+    const task = state.plan.days[state.index].tasks.find((t) => t.id === parentId);
+    if (!task) return;
+    const subs = subIds(task), changes = [[sid, done]];
+    if (done) {
+      if (!state.done[parentId] && subs.every((x) => x === sid || state.done[x])) changes.push([parentId, true]);
+    } else if (state.done[parentId]) {
+      changes.push([parentId, false]);
+      for (const x of subs) if (x !== sid && !state.done[x]) changes.push([x, true]);
+    }
+    return applyTicks(changes);
+  }
+  async function applyTicks(changes) {
+    const prevs = changes.map(([id]) => [id, state.done[id]]);
+    for (const [id, done] of changes) { if (done) state.done[id] = new Date().toISOString(); else delete state.done[id]; }
     renderOverall(); renderDay();
     pending++; setSave("Saving…");
     try {
-      const res = await backend.setTask(id, done);
+      let res;
+      for (const [id, done] of changes) res = await backend.setTask(id, done);
       state.done = res.done;
       if (--pending === 0 && backend.kind === "local") setSave("Saved");
       const day = state.plan.days[state.index], st = dayStats(day);
       if (st.total && st.done === st.total) saveDailyProgress(true);
     } catch (err) {
       pending--;
-      if (prev) state.done[id] = prev; else delete state.done[id];
+      for (const [id, prev] of prevs) { if (prev) state.done[id] = prev; else delete state.done[id]; }
       renderOverall(); renderDay();
       setSave("Not saved", true);
       toast(`Couldn't save: ${err.message}`);
@@ -710,7 +760,10 @@
   }
 
   // ---- events -----------------------------------------------------------
-  document.addEventListener("change", (e) => { const i = e.target.closest("input[data-task]"); if (i) toggleTask(i.dataset.task, i.checked); });
+  document.addEventListener("change", (e) => {
+    const i = e.target.closest("input[data-task]"); if (i) return toggleTask(i.dataset.task, i.checked);
+    const s = e.target.closest("input[data-sub]"); if (s) toggleSub(s.dataset.sub, s.dataset.parent, s.checked);
+  });
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-goto]"); if (g) { go(Number(g.dataset.goto)); return; }
     const tab = e.target.closest("[data-tab]"); if (tab) { state.tab = Number(tab.dataset.tab); renderPalette(); return; }
