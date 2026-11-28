@@ -233,9 +233,7 @@ def safe_path(rel):
     return target
 
 
-def create_if_missing(target):
-    if target.exists():
-        return False
+def template_for(target):
     rel = target.relative_to(ROOT).as_posix()
     if rel.startswith("notes/"):
         text = note_skeleton(rel)
@@ -245,9 +243,7 @@ def create_if_missing(target):
         text = (ROOT / "reviews/monthly/TEMPLATE.md").read_text(encoding="utf-8")
     else:
         return None
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
-    return True
+    return text
 
 
 def daily_log_text(date_str, sched):
@@ -321,11 +317,12 @@ def write_progress(data):
 
 
 def read_markdown(target):
+    """Read-only: a missing note comes back as its template, and is written on first save."""
     if not target.exists():
-        created = create_if_missing(target)
-        if created is None:
+        text = template_for(target)
+        if text is None:
             return None, False
-        return target.read_text(encoding="utf-8"), True
+        return text, True
     return target.read_text(encoding="utf-8"), False
 
 
@@ -381,7 +378,21 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("payload too large")
         return json.loads(self.rfile.read(length) or b"{}")
 
+    def host_ok(self):
+        """Blocks DNS rebinding: only requests addressed to this server by its own name."""
+        allowed = {f"127.0.0.1:{PORT}", f"localhost:{PORT}", f"[::1]:{PORT}"}
+        if self.headers.get("Host", "") not in allowed:
+            self.send_json({"error": "Bad Host header"}, 403)
+            return False
+        origin = self.headers.get("Origin")
+        if origin is not None and origin.removeprefix("http://") not in allowed:
+            self.send_json({"error": "Bad Origin"}, 403)
+            return False
+        return True
+
     def do_GET(self):
+        if not self.host_ok():
+            return
         req = urlparse(self.path)
         path = req.path
         if path in STATIC:
@@ -404,8 +415,7 @@ class Handler(BaseHTTPRequestHandler):
             if target is None:
                 self.send_json({"error": "That file isn't inside the prep folders."}, 400)
                 return
-            with WRITE_LOCK:
-                content, created = read_markdown(target)
+            content, created = read_markdown(target)
             if content is None:
                 self.send_json({"error": f"{target.name} doesn't exist yet."}, 404)
                 return
@@ -415,6 +425,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"error": "Not found"}, 404)
 
     def do_POST(self):
+        if not self.host_ok():
+            return
         # A custom header forces a CORS preflight, so other sites cannot post here.
         if self.headers.get("X-Prep-Planner") != "1":
             self.send_json({"error": "Missing X-Prep-Planner header"}, 403)

@@ -69,15 +69,22 @@ def pull():
     return "git: pulled changes from the hosted planner"
 
 
+# The files and folders the planner server writes. Nothing else is ever committed by it.
+PLANNER_PATHS = ("webapp/progress.json", "webapp/schedule.json", "notes", "trackers",
+                 "reviews", "daily-logs", "plan", "docs", "projects")
+
+
 def _push_now():
     global _last_error
     with _lock:
         try:
-            if not _git("status", "--porcelain").stdout.strip():
+            if not _git("status", "--porcelain", "--", *PLANNER_PATHS).stdout.strip():
                 return
-            _git("add", "-A")
+            # Only what the planner itself writes. Never "add -A": the remote is public and
+            # anything else in the folder (resume, keys, scratch files) must stay local.
+            _git("add", "--", *PLANNER_PATHS)
             message = "planner: progress and log updates from the local planner"
-            commit = _git("commit", "-m", message)
+            commit = _git("commit", "-m", message, "--", *PLANNER_PATHS)
             if commit.returncode != 0 and "nothing to commit" not in commit.stdout:
                 _last_error = (commit.stderr or commit.stdout).strip()
                 print(f"[git] commit failed: {_last_error}")
