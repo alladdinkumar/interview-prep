@@ -1563,3 +1563,333 @@ add your own from mocks, keep ten per topic so the page stays scannable.
 | AI-6 | How do you write instructions (skills, rules, AGENTS.md) that make an agent reliable? |
 | AI-6 | How do you measure whether AI tools are making the team faster? |
 | AI-6 | What are the security risks of coding agents? |
+| CS-10 | What runs in kernel mode and what runs in user mode, and why does a bug in a driver crash the whole machine? |
+| CS-10 | Walk through what DriverEntry and the unload routine must do. |
+| CS-10 | What is an IRP and how does it travel down a driver stack? |
+| CS-10 | What is an IOCTL? How does a user-mode service talk to a driver with DeviceIoControl? |
+| CS-10 | What are METHOD_BUFFERED and METHOD_NEITHER, and why is METHOD_NEITHER risky? |
+| CS-10 | How do process, thread and image-load notify callbacks work, and what can and cannot be done inside them? |
+| CS-10 | How does a registry callback (CmRegisterCallbackEx) see a registry write before and after it happens? |
+| CS-10 | What must a driver clean up on unload, and what happens if it forgets to remove a callback? |
+| CS-10 | How would you test a kernel driver without crashing your development machine? |
+| CS-10 | Map each Windows driver concept to its Linux kernel module equivalent. |
+| CS-11 | What is the filter manager and why did minifilters replace legacy file-system filters? |
+| CS-11 | What is an altitude and why does load order matter? |
+| CS-11 | Explain pre-operation and post-operation callbacks and when you return FLT_PREOP_SUCCESS_WITH_CALLBACK. |
+| CS-11 | How would a minifilter record file create, delete and rename events? |
+| CS-11 | Why can post-operation callbacks run at DISPATCH_LEVEL, and how do you defer work safely? |
+| CS-11 | How do named pipes appear to a file-system filter? |
+| CS-11 | How do you get a file name safely inside a callback? |
+| CS-11 | What performance cost does a minifilter add to every file operation, and how do you keep it low? |
+| CS-11 | How do you unload a minifilter cleanly while I/O is in flight? |
+| CS-11 | How would you test that a minifilter misses no events under heavy file I/O? |
+| CS-12 | What is IRQL? List PASSIVE_LEVEL, APC_LEVEL and DISPATCH_LEVEL and what each allows. |
+| CS-12 | Why can code at DISPATCH_LEVEL not touch paged memory? |
+| CS-12 | Paged pool versus nonpaged pool: when do you use each? |
+| CS-12 | What does bug check 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL tell you, and how do you find the cause? |
+| CS-12 | What is a spin lock and what happens to IRQL when you take one? |
+| CS-12 | What is a pool tag and how does it help you find a memory leak? |
+| CS-12 | How do you detect pool still allocated when a driver unloads? |
+| CS-12 | What is the difference between a crash and a hang in kernel code? |
+| CS-12 | What is a DPC and why does it run at DISPATCH_LEVEL? |
+| CS-12 | What is the Linux kernel equivalent of IRQL rules (atomic context, might_sleep)? |
+| CS-13 | How do you set up kernel debugging (local, network, virtual machine)? |
+| CS-13 | What types of crash dump exist (complete, kernel, small, active), and which would you configure for testing? |
+| CS-13 | Walk through what you do first when you open a crash dump. |
+| CS-13 | What does !analyze -v report, and when does it point at the wrong module? |
+| CS-13 | How do you read a stack trace when symbols are missing? |
+| CS-13 | How do you debug a hang rather than a crash (!locks, !process, stuck threads)? |
+| CS-13 | What is Driver Verifier and which options would you enable for a new driver? |
+| CS-13 | Special pool: how does it catch buffer overruns? |
+| CS-13 | How do you make a crash reproducible enough to prove the fix? |
+| CS-13 | What is the Linux equivalent of WinDbg and a crash dump (kdump, crash, gdb)? |
+| CS-14 | What is ETW? Explain providers, controllers, sessions and consumers. |
+| CS-14 | Manifest-based versus TraceLogging providers: what is the difference? |
+| CS-14 | What does Sysmon log? Name five Sysmon event IDs and what each means. |
+| CS-14 | How does a Sysmon configuration filter events, and why does filtering matter for performance? |
+| CS-14 | Where do Sysmon events go, and how does a SIEM collect them? |
+| CS-14 | Why use kernel callbacks for some events and ETW for others (for example network and DNS)? |
+| CS-14 | How would you prove that a Sysmon-compatible agent produces the same events as the original? |
+| CS-14 | What happens to ETW events when the consumer is too slow (lost events, buffers)? |
+| CS-14 | How do you measure the CPU and memory cost of a telemetry agent? |
+| CS-14 | What is the Linux equivalent of ETW and Sysmon (auditd, eBPF, Sysmon for Linux)? |
+| CS-15 | What are the main differences between x86-64 and ARM64 (instruction set, memory model, calling convention)? |
+| CS-15 | Why can code that works on x86-64 break on ARM64 (weak memory ordering, alignment)? |
+| CS-15 | Emulation versus virtualization: what does QEMU do with and without KVM? |
+| CS-15 | Type 1 versus type 2 hypervisors, with examples. |
+| CS-15 | How do you build and test the same code for two CPU architectures in CI? |
+| CS-15 | How would you design an OS compatibility test matrix, and how do you keep it small? |
+| CS-15 | What changes between Windows versions that can break a driver? |
+| CS-15 | Why is testing under emulation not enough, and what must run on real hardware? |
+| CS-15 | What is a VM snapshot and how do you use it to reset test machines quickly? |
+| CS-15 | How do you boot a server image automatically for testing (cloud-init, PXE)? |
+| CS-16 | How do you build, load and unload a Linux kernel module? |
+| CS-16 | What is ftrace and how would you trace a slow function in the kernel? |
+| CS-16 | How does kdump capture a crash, and how do you read the dump with the crash tool? |
+| CS-16 | What does KASAN detect and what does it cost? |
+| CS-16 | What is the difference between kselftest and KUnit? |
+| CS-16 | What is eBPF and how is it used for observability and testing? |
+| CS-16 | How would you test a custom kernel across many hardware models? |
+| CS-16 | How do you bisect a kernel regression? |
+| CS-16 | What is a kernel oops versus a panic? |
+| CS-16 | How would you benchmark a kernel change and decide whether it is a regression? |
+| CS-17 | What is a goroutine and how is it different from an OS thread? |
+| CS-17 | How do channels work, buffered versus unbuffered? |
+| CS-17 | How do you use context for timeouts and cancellation? |
+| CS-17 | What is the select statement used for? |
+| CS-17 | How do you wait for many goroutines (WaitGroup, errgroup)? |
+| CS-17 | How do you find a data race in Go? |
+| CS-17 | How would you write a load generator in Go that keeps a steady request rate? |
+| CS-17 | How do you make a gRPC client call with a deadline in Go? |
+| CS-17 | Go versus Python asyncio for a load tool: when would you pick each? |
+| CS-17 | How do you avoid goroutine leaks? |
+| CS-18 | What does set -euo pipefail do and why use it? |
+| CS-18 | How do exit codes work, and how should a test runner report pass and fail? |
+| CS-18 | How would you write a regression runner that compares results against a saved baseline? |
+| CS-18 | How do you handle quoting and spaces in file names in Bash? |
+| CS-18 | How do you run commands in parallel in Bash and collect their results? |
+| CS-18 | How do you parse output with grep, awk and sed? |
+| CS-18 | PowerShell objects versus Bash text: what is the difference? |
+| CS-18 | How do you run a script on a remote machine (SSH, PowerShell remoting)? |
+| CS-18 | How do you make a script idempotent? |
+| CS-18 | When should a script become a Python program instead? |
+| QA-7 | How do you write a GoogleTest test and a test fixture? |
+| QA-7 | TEST versus TEST_F versus TEST_P: when do you use each? |
+| QA-7 | What is the difference between EXPECT and ASSERT? |
+| QA-7 | How do you mock a dependency with gMock? |
+| QA-7 | How do you unit test code that normally runs inside a kernel driver? |
+| QA-7 | How does CMake find and build tests, and what does CTest add? |
+| QA-7 | How do you run C++ tests with sanitizers (AddressSanitizer, UndefinedBehaviorSanitizer)? |
+| QA-7 | How do you measure code coverage for C++? |
+| QA-7 | How do you keep C++ unit tests fast? |
+| QA-7 | How do you test parsing code against many inputs (parameterised tests)? |
+| QA-8 | What is fuzzing? Dumb versus coverage-guided fuzzing. |
+| QA-8 | How would you fuzz a driver's IOCTL interface? |
+| QA-8 | What is fault injection and why is it important for kernel code? |
+| QA-8 | What does Driver Verifier's low resources simulation do? |
+| QA-8 | How do you turn a fuzzer crash into a minimal reproducer? |
+| QA-8 | What is chaos engineering and how is it different from fault injection? |
+| QA-8 | How would you test behaviour on sudden power loss? |
+| QA-8 | How do you decide when a fuzzing campaign has run long enough? |
+| QA-8 | What classes of bug does fuzzing find well, and what does it miss? |
+| QA-8 | How would you add fuzzing to a CI pipeline? |
+| QA-9 | How do you run a fair A/B benchmark between two programs? |
+| QA-9 | Which counters do you watch for CPU, memory, threads and handles? |
+| QA-9 | Working set versus private bytes: what is the difference? |
+| QA-9 | How do you measure CPU cost per event? |
+| QA-9 | What is a flame graph and how do you read it? |
+| QA-9 | What is the USE method? |
+| QA-9 | How do you tell noise from a real regression (repeats, variance, confidence)? |
+| QA-9 | Sampling versus instrumentation profiling: what are the trade-offs? |
+| QA-9 | How would you find and fix a hot path in C or C++ code? |
+| QA-9 | How do you benchmark on a laptop versus a server and report results honestly? |
+| QA-10 | What is Robot Framework and how is a test file structured? |
+| QA-10 | What is a keyword and how do you write one in Python? |
+| QA-10 | How do you pass variables and use variable files across environments? |
+| QA-10 | How do you write data-driven tests with test templates? |
+| QA-10 | What are setup and teardown at suite and test level? |
+| QA-10 | How do you tag tests and run a subset? |
+| QA-10 | How do you run Robot tests in parallel? |
+| QA-10 | How do you integrate Robot Framework with Jenkins and its reports? |
+| QA-10 | Robot Framework versus pytest: when would you pick each? |
+| QA-10 | How do you keep a large Robot suite maintainable? |
+| QA-11 | How would you test a URL blocking policy, including internationalised domain names? |
+| QA-11 | How do you test IP, subnet and geo-region blocking? |
+| QA-11 | How does category-based web filtering work, and how do you test it? |
+| QA-11 | How do you test that a policy change reaches every enforcement point, and how fast? |
+| QA-11 | How do you test DNS filtering and DNS settings pushed to clients? |
+| QA-11 | What is port forwarding and how do you test it? |
+| QA-11 | How do you test policy precedence (user, group, site, organisation) and allow-list overrides? |
+| QA-11 | What negative tests matter for a firewall policy? |
+| QA-11 | How do you test policy enforcement at scale? |
+| QA-11 | What is a secure web gateway? |
+| QA-12 | IDS versus IPS: what is the difference? |
+| QA-12 | What is the structure of a Suricata rule (action, header, options)? |
+| QA-12 | How would you test that a ruleset detects what it should and nothing else? |
+| QA-12 | How do you replay traffic for detection testing (pcaps, tcpreplay)? |
+| QA-12 | What is NDR and how is it different from an IDS? |
+| QA-12 | What can you detect in DNS traffic? |
+| QA-12 | What can you detect in TLS traffic without decrypting it (SNI, JA3)? |
+| QA-12 | What makes a detection rule noisy, and how do you measure false positives? |
+| QA-12 | How do you test an IDS for performance and dropped packets? |
+| QA-12 | How do you version and roll out rulesets safely? |
+| QA-13 | What is an indicator of compromise? Give examples of each type. |
+| QA-13 | What is a YARA rule and how is it structured? |
+| QA-13 | What is a Sigma rule and how does it become a SIEM query? |
+| QA-13 | What is a domain generation algorithm and how is it detected? |
+| QA-13 | How do threat feeds get ingested, deduplicated and expired? |
+| QA-13 | How would you test IOC ingestion end to end? |
+| QA-13 | How do you test alert severity and suppression or whitelisting? |
+| QA-13 | IOCs versus behaviour-based detection: what are the strengths of each? |
+| QA-13 | How do you avoid false positives from threat feeds? |
+| QA-13 | What is MITRE ATT&CK used for? |
+| QA-14 | What is EDR and what does an EDR agent collect? |
+| QA-14 | EDR versus XDR versus antivirus? |
+| QA-14 | Which endpoint events matter most for detection (process, file, registry, network)? |
+| QA-14 | How would you test an EDR agent on Windows, Linux and macOS? |
+| QA-14 | What is endpoint isolation and how do you test it safely? |
+| QA-14 | How do you test that telemetry arrives complete and in order in the cloud? |
+| QA-14 | How do you simulate attacker behaviour for detection testing (Atomic Red Team)? |
+| QA-14 | How do you measure the performance cost of an EDR agent? |
+| QA-14 | How would you test agent upgrade and rollback? |
+| QA-14 | How does EDR telemetry relate to Sysmon and ETW? |
+| QA-15 | Full tunnel versus split tunnel: what goes where, and what are the security trade-offs? |
+| QA-15 | How would you test that split tunnel routes only the right traffic? |
+| QA-15 | How do you test DNS behaviour in each tunnel mode (DNS leaks)? |
+| QA-15 | IPsec versus WireGuard versus TLS-based VPNs? |
+| QA-15 | What is zero trust network access and how is it different from a VPN? |
+| QA-15 | How do you test private application access over a tunnel? |
+| QA-15 | How do you test tunnel reconnect after a network change or sleep? |
+| QA-15 | How do you test policy enforcement for traffic inside the tunnel? |
+| QA-15 | What performance metrics matter for a VPN (throughput, latency, MTU)? |
+| QA-15 | How would you automate VPN tests on many operating systems? |
+| QA-16 | What is infrastructure as code and why use it for test environments? |
+| QA-16 | Explain Terraform plan, apply, state and providers. |
+| QA-16 | How do you keep Terraform state safe when a team shares it? |
+| QA-16 | How would you provision a fleet of machines for a load test and tear it down? |
+| QA-16 | How do you keep a load-test environment cheap? |
+| QA-16 | Containers versus virtual machines for running many simulated agents? |
+| QA-16 | How do you avoid the load generator becoming the bottleneck? |
+| QA-16 | How do you pass secrets to test infrastructure safely? |
+| QA-16 | Terraform versus Ansible: what does each do? |
+| QA-16 | How do you make test environments reproducible? |
+| QA-17 | How does a CDN work: edge servers, caching, origin? |
+| QA-17 | How does DNS route a user to the nearest edge server? |
+| QA-17 | What is edge computing and what runs at the edge? |
+| QA-17 | How does DDoS mitigation work at the network and application layers? |
+| QA-17 | What is a web application firewall and what does it block? |
+| QA-17 | What would you test on an edge server's operating system and kernel? |
+| QA-17 | How would you roll out a kernel change across a very large fleet safely? |
+| QA-17 | How do you test hardware compatibility for new server models? |
+| QA-17 | How do you measure the performance effect of a kernel change at the edge? |
+| QA-17 | How does endpoint and network security testing experience apply to a CDN and edge platform? |
+| CS-19 | Walk through what happens from power-on to the login prompt on a Linux server. |
+| CS-19 | What does the initramfs do, and what goes wrong when it lacks a driver? |
+| CS-19 | Name five kernel command-line parameters you would use when a new machine fails to boot, and why. |
+| CS-19 | What are Kconfig, defconfig and olddefconfig, and how do you compare two kernel configs? |
+| CS-19 | How do you build a kernel and its modules and install them alongside the old kernel? |
+| CS-19 | What is an LTS kernel, and what does rebasing a custom kernel onto a new LTS involve? |
+| CS-19 | How does git bisect work, and how would you automate it with a build-and-test script? |
+| CS-19 | A performance regression appeared between two kernel versions. How do you bisect a benchmark that is noisy? |
+| CS-19 | What is kexec and why is it useful in a test lab? |
+| CS-19 | How do you tell whether a boot failure is firmware, bootloader, kernel or user space? |
+| CS-20 | Explain the Linux device model: bus, device, driver, and what probe does. |
+| CS-20 | How does a PCI Express device get discovered and given resources (config space, BARs)? |
+| CS-20 | What are MSI and MSI-X, and why do multi-queue NICs need MSI-X? |
+| CS-20 | Top half vs bottom half: softirqs, tasklets, workqueues and threaded IRQs. When do you use each? |
+| CS-20 | What is DMA, what does the DMA API hide from the driver, and what are coherent vs streaming mappings? |
+| CS-20 | What does an IOMMU do, and what bugs or attacks does it stop? |
+| CS-20 | ACPI vs device tree: which is used where, and why do arm64 servers use ACPI? |
+| CS-20 | What does a driver need to do on remove and on suspend/resume? |
+| CS-20 | How would you test a new NIC or storage driver on a new hardware platform? |
+| CS-20 | Compare a Linux driver with a Windows driver: probe vs AddDevice, IRQs vs ISRs and DPCs. |
+| CS-21 | What are the memory zones and how does the buddy allocator work? |
+| CS-21 | What does the slab allocator (SLUB) add on top of the buddy allocator? |
+| CS-21 | kmalloc vs vmalloc vs alloc_pages: when do you use each? |
+| CS-21 | What do GFP_KERNEL and GFP_ATOMIC mean, and why can't you sleep in atomic context? |
+| CS-21 | What is the page cache and how does reclaim decide what to free? |
+| CS-21 | How does the OOM killer choose a victim, and how do you read an OOM report? |
+| CS-21 | What are huge pages and THP, and when do they help or hurt? |
+| CS-21 | What is NUMA and how would you check that a workload uses local memory? |
+| CS-21 | Kernel memory grows slowly over days. How do you find the leak? |
+| CS-21 | Map Windows paged and nonpaged pool to their Linux equivalents. |
+| CS-22 | Walk a received packet from the wire to the application's recv call. |
+| CS-22 | What is NAPI and why did it replace one interrupt per packet? |
+| CS-22 | Explain RSS, RPS, RFS and XPS. |
+| CS-22 | What do GRO, GSO and TSO do, and how can an offload hide a bug in a test? |
+| CS-22 | What is an sk_buff? |
+| CS-22 | What is XDP, where does it run, and what can an XDP program return? |
+| CS-22 | Packets are being dropped under load. Where can they drop and which counters tell you? |
+| CS-22 | How would you tune a server for high packet rates (rings, queues, IRQ affinity, NUMA)? |
+| CS-22 | How would you test a new NIC for performance and correctness? |
+| CS-22 | How do you trace why the kernel dropped a packet? |
+| CS-23 | Read an oops: what do RIP/PC, the call trace, the taint flags and 'Not tainted' tell you? |
+| CS-23 | How do you turn an oops address into a source line? |
+| CS-23 | How do you get console output from a machine that hangs early in boot? |
+| CS-23 | What is ftrace, and how would you see which functions a slow system call goes through? |
+| CS-23 | perf vs ftrace vs bpftrace: what is each best for? |
+| CS-23 | How do kdump and the crash tool work, and what do you look at first in a vmcore? |
+| CS-23 | What do KASAN, lockdep and KCSAN find, and why run them in a separate debug build? |
+| CS-23 | What are soft lockups, hard lockups, hung tasks and RCU stalls? |
+| CS-23 | How do you debug a hang where the machine still answers sysrq? |
+| CS-23 | Map WinDbg and Driver Verifier to their Linux equivalents. |
+| CS-24 | What are the main differences between arm64 and x86-64 that matter to kernel testing? |
+| CS-24 | What are exception levels EL0 to EL3? |
+| CS-24 | Why does code that works on x86 sometimes fail on arm64 (memory ordering)? Give an example. |
+| CS-24 | What are the GIC and the SMMU? |
+| CS-24 | Why does page size (4K vs 64K) matter for testing? |
+| CS-24 | What are SBSA, SBBR and SystemReady, and why do Arm servers need them? |
+| CS-24 | How do arm64 servers boot (UEFI, ACPI, PSCI)? |
+| CS-24 | Name porting pitfalls when moving code from x86 to arm64 (char signedness, alignment, barriers). |
+| CS-24 | How would you build and test an arm64 kernel without arm64 hardware? |
+| CS-24 | What would you add to a test plan when a fleet adds arm64 servers? |
+| CS-25 | What does a BMC do, and how do IPMI and Redfish differ? |
+| CS-25 | How would you use a BMC to automate power cycling, reimaging and console capture in a test lab? |
+| CS-25 | What is serial over LAN and why is it essential for kernel testing? |
+| CS-25 | What BIOS or UEFI settings can change kernel test results? |
+| CS-25 | What is a machine check exception, and how does Linux report it? |
+| CS-25 | What does EDAC report, and what is the difference between correctable and uncorrectable errors? |
+| CS-25 | What is PCIe AER? |
+| CS-25 | How do you tell a hardware fault from a kernel bug? |
+| CS-25 | How would you test a firmware update across a fleet? |
+| CS-25 | What is Secure Boot and how does it affect custom kernels and modules? |
+| CS-26 | What are scalars, arrays and hashes in Perl, and how do you access them? |
+| CS-26 | How do you read a file line by line in Perl? |
+| CS-26 | Write a Perl regex that captures the driver name from a dmesg error line. |
+| CS-26 | How do you count occurrences with a hash and print them sorted? |
+| CS-26 | What do use strict and use warnings do? |
+| CS-26 | What does $_ mean? |
+| CS-26 | How do you run a shell command from Perl and check its exit status? |
+| CS-26 | Write a Perl one-liner to print the lines of a log that contain 'Call Trace'. |
+| CS-26 | How would you change an existing Perl test script safely? |
+| CS-26 | When would you choose Perl, Python or Bash for a test tool? |
+| CS-27 | Explain pointers, pointer arithmetic and the difference between an array and a pointer. |
+| CS-27 | What is undefined behaviour? Give three examples. |
+| CS-27 | How do you set, clear and test a bit in a register value? |
+| CS-27 | What is endianness and how does the kernel handle it? |
+| CS-27 | What is struct padding, and when do you use packed structs? |
+| CS-27 | Why is volatile not enough for synchronisation in the kernel? |
+| CS-27 | How do AddressSanitizer and valgrind find memory errors? |
+| CS-27 | Write a KUnit test for a small function. |
+| CS-27 | How would you test C code for integer overflow and boundary bugs? |
+| CS-27 | What makes C code hard to test, and how do you design for testability? |
+| QA-18 | What would a qualification plan for a new server platform include? |
+| QA-18 | What goes into a hardware compatibility list and how do you keep it current? |
+| QA-18 | How would you run a burn-in, and how long should it be? |
+| QA-18 | Which tools would you use to stress CPU, memory, storage and network? |
+| QA-18 | How do you verify data integrity during storage stress? |
+| QA-18 | Why run reboot and power-cycle loops, and what do they catch? |
+| QA-18 | Which error counters do you check after a stress run? |
+| QA-18 | How do you tell a single bad machine from a platform-wide problem? |
+| QA-18 | What firmware compliance tests exist for servers? |
+| QA-18 | What are the exit criteria before a new platform goes into production? |
+| QA-19 | How does PXE boot work, step by step? |
+| QA-19 | What does iPXE add over plain PXE? |
+| QA-19 | Kickstart, preseed and cloud-init: what does each do? |
+| QA-19 | What is a golden image, and how do you build one reproducibly? |
+| QA-19 | What does the initramfs need for a new hardware platform to boot? |
+| QA-19 | How do Secure Boot, shim and MOK work with a custom kernel? |
+| QA-19 | How are kernel modules signed? |
+| QA-19 | How would you test an OS image before rolling it out to a fleet? |
+| QA-19 | How do you make imaging fail fast and produce useful logs? |
+| QA-19 | How would you test imaging on both x86 and arm64 servers? |
+| QA-20 | Compare kselftest, KUnit and LTP. |
+| QA-20 | What is xfstests used for? |
+| QA-20 | What are syzkaller and syzbot, and how do they find bugs? |
+| QA-20 | What are KernelCI, LKFT and 0-day, and what does each focus on? |
+| QA-20 | What does LAVA do in a hardware test lab? |
+| QA-20 | What is KTAP? |
+| QA-20 | How do you separate flaky tests from real regressions? |
+| QA-20 | How do you tell a lab or machine failure from a kernel failure? |
+| QA-20 | How would you automate bisection when CI finds a regression? |
+| QA-20 | Design a continuous testing system for a custom kernel on many hardware platforms. |
+| QA-21 | What is the USE method? |
+| QA-21 | What do you check in the first 60 seconds on a slow Linux machine? |
+| QA-21 | perf stat vs perf record: what does each tell you? |
+| QA-21 | How do you read a flame graph? |
+| QA-21 | How do you make benchmark results repeatable (noise control)? |
+| QA-21 | How do you decide whether a 3 percent difference is real? |
+| QA-21 | How would you benchmark a kernel change on CPU, memory, storage and network? |
+| QA-21 | What are fio, iperf3, netperf and stress-ng, and what does each measure? |
+| QA-21 | How do you set regression thresholds in CI for performance tests? |
+| QA-21 | Describe a performance regression you found and how you proved the fix. |

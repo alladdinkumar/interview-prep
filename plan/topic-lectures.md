@@ -169,3 +169,36 @@ YouTube search for this phrase.
 | AI-4 | LLM evaluation evals LLM as a judge |
 | AI-5 | LLM inference serving KV cache batching vLLM |
 | AI-6 | AI assisted coding agents workflow software engineering |
+| CS-10 | windows kernel driver development tutorial IRP IOCTL |
+| CS-11 | windows file system minifilter driver |
+| CS-12 | IRQL windows kernel paged nonpaged pool |
+| CS-13 | windbg kernel crash dump analysis blue screen |
+| CS-14 | sysmon event tracing for windows ETW explained |
+| CS-15 | ARM vs x86 architecture explained |
+| CS-16 | linux kernel debugging ftrace kdump |
+| CS-17 | golang concurrency goroutines channels |
+| CS-18 | bash scripting tutorial for automation |
+| QA-7 | googletest C++ unit testing cmake |
+| QA-8 | fuzzing explained fuzz testing |
+| QA-9 | performance profiling flame graphs benchmarking |
+| QA-10 | robot framework tutorial python |
+| QA-11 | secure web gateway URL filtering DNS filtering explained |
+| QA-12 | suricata IDS rules tutorial |
+| QA-13 | YARA rules sigma rules threat hunting |
+| QA-14 | EDR endpoint detection and response explained |
+| QA-15 | split tunnel vs full tunnel VPN explained |
+| QA-16 | terraform AWS tutorial infrastructure as code |
+| QA-17 | how CDN works edge computing explained |
+| CS-19 | linux boot process and compiling the linux kernel |
+| CS-20 | linux device drivers PCIe interrupts DMA explained |
+| CS-21 | linux kernel memory management buddy allocator slab reclaim |
+| CS-22 | linux kernel networking stack packet path NAPI XDP |
+| CS-23 | linux kernel debugging ftrace kdump crash bpftrace |
+| CS-24 | arm64 vs x86 servers memory model SystemReady |
+| CS-25 | server BMC IPMI Redfish UEFI firmware explained |
+| CS-26 | perl tutorial for beginners regular expressions |
+| CS-27 | C pointers undefined behaviour address sanitizer |
+| QA-18 | server hardware validation burn-in testing linux |
+| QA-19 | PXE boot cloud-init golden image automated OS install |
+| QA-20 | linux kernel testing KernelCI LTP kselftest syzkaller |
+| QA-21 | linux performance analysis perf flame graphs USE method |

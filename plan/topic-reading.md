@@ -503,3 +503,143 @@ To add one: append a row, keep the kind honest, and run `python webapp/tests/top
 | AI-6 | read | Anthropic: Claude Code best practices | https://www.anthropic.com/engineering/claude-code-best-practices |
 | AI-6 | read | AGENTS.md | https://agents.md/ |
 | CS-4 | read | Python docs: threading | https://docs.python.org/3/library/threading.html |
+| CS-10 | read | Microsoft Learn: overview of Windows components | https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/overview-of-windows-components |
+| CS-10 | read | Microsoft Learn: kernel-mode driver architecture design guide | https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/handling-irps |
+| CS-10 | read | Microsoft Learn: introduction to I/O control codes | https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-i-o-control-codes |
+| CS-10 | read | Microsoft Learn: PsSetCreateProcessNotifyRoutineEx (process callbacks) | https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-pssetcreateprocessnotifyroutineex |
+| CS-10 | read | Microsoft Learn: filtering registry calls | https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/filtering-registry-calls |
+| CS-11 | read | Microsoft Learn: filter manager concepts | https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/filter-manager-concepts |
+| CS-11 | read | Microsoft Learn: load order groups and altitudes for minifilters | https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/load-order-groups-and-altitudes-for-minifilter-drivers |
+| CS-12 | read | Microsoft Learn: managing hardware priorities (IRQL) | https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/managing-hardware-priorities |
+| CS-12 | read | Microsoft Learn: bug check 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xd1--driver-irql-not-less-or-equal |
+| CS-13 | read | Microsoft Learn: get started with WinDbg (kernel mode) | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/getting-started-with-windbg--kernel-mode- |
+| CS-13 | read | Microsoft Learn: the !analyze command | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/-analyze |
+| CS-13 | read | Microsoft Learn: Driver Verifier | https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/driver-verifier |
+| CS-14 | read | Microsoft Learn: about Event Tracing for Windows | https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing |
+| CS-14 | read | Microsoft Sysinternals: Sysmon (event IDs and configuration) | https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon |
+| CS-15 | read | Wikipedia: AArch64 (ARM64) | https://en.wikipedia.org/wiki/AArch64 |
+| CS-15 | read | QEMU docs: Arm system emulator | https://www.qemu.org/docs/master/system/target-arm.html |
+| CS-15 | read | Linux kernel docs: KVM | https://docs.kernel.org/virt/kvm/index.html |
+| CS-16 | read | Linux kernel docs: building external modules | https://www.kernel.org/doc/html/latest/kbuild/modules.html |
+| CS-16 | read | Linux kernel docs: ftrace | https://docs.kernel.org/trace/ftrace.html |
+| CS-16 | read | Linux kernel docs: kdump | https://docs.kernel.org/admin-guide/kdump/kdump.html |
+| CS-16 | read | Linux kernel docs: KASAN | https://docs.kernel.org/dev-tools/kasan.html |
+| CS-16 | read | Linux kernel docs: kselftest | https://docs.kernel.org/dev-tools/kselftest.html |
+| CS-16 | read | Linux kernel docs: KUnit | https://docs.kernel.org/dev-tools/kunit/index.html |
+| CS-16 | read | Wikipedia: eBPF | https://en.wikipedia.org/wiki/EBPF |
+| CS-17 | practice | A Tour of Go: concurrency | https://go.dev/tour/concurrency/1 |
+| CS-17 | read | gRPC docs: basics tutorial in Go | https://grpc.io/docs/languages/go/basics/ |
+| CS-18 | read | Advanced Bash-Scripting Guide | https://tldp.org/LDP/abs/html/ |
+| CS-18 | read | Microsoft Learn: PowerShell overview | https://learn.microsoft.com/en-us/powershell/scripting/overview |
+| QA-7 | read | GoogleTest primer | https://google.github.io/googletest/primer.html |
+| QA-7 | read | gMock for dummies | https://google.github.io/googletest/gmock_for_dummies.html |
+| QA-7 | read | CMake docs: ctest | https://cmake.org/cmake/help/latest/manual/ctest.1.html |
+| QA-8 | read | OWASP: fuzzing | https://owasp.org/www-community/Fuzzing |
+| QA-8 | read | LLVM libFuzzer | https://llvm.org/docs/LibFuzzer.html |
+| QA-8 | read | Microsoft Learn: Driver Verifier low resources simulation | https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/low-resources-simulation |
+| QA-8 | read | Principles of chaos engineering | https://principlesofchaos.org/ |
+| QA-9 | read | Brendan Gregg: flame graphs | https://www.brendangregg.com/flamegraphs.html |
+| QA-9 | read | Brendan Gregg: the USE method | https://www.brendangregg.com/usemethod.html |
+| QA-9 | read | Microsoft Learn: perfmon | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/perfmon |
+| QA-10 | read | Robot Framework user guide | https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html |
+| QA-11 | read | Wikipedia: secure web gateway | https://en.wikipedia.org/wiki/Secure_web_gateway |
+| QA-11 | read | Wikipedia: content-control software (URL and category filtering) | https://en.wikipedia.org/wiki/Content-control_software |
+| QA-11 | read | Wikipedia: port forwarding | https://en.wikipedia.org/wiki/Port_forwarding |
+| QA-12 | read | Suricata docs: rules introduction | https://docs.suricata.io/en/latest/rules/intro.html |
+| QA-12 | read | Suricata docs: DNS keywords | https://docs.suricata.io/en/latest/rules/dns-keywords.html |
+| QA-12 | read | Wikipedia: intrusion detection system | https://en.wikipedia.org/wiki/Intrusion_detection_system |
+| QA-13 | read | YARA docs: writing rules | https://yara.readthedocs.io/en/stable/writingrules.html |
+| QA-13 | read | Sigma: rules | https://sigmahq.io/docs/basics/rules.html |
+| QA-13 | read | MITRE ATT&CK: domain generation algorithms | https://attack.mitre.org/techniques/T1568/002/ |
+| QA-13 | read | Wikipedia: indicator of compromise | https://en.wikipedia.org/wiki/Indicator_of_compromise |
+| QA-14 | read | Wikipedia: endpoint detection and response | https://en.wikipedia.org/wiki/Endpoint_detection_and_response |
+| QA-14 | read | Wikipedia: extended detection and response | https://en.wikipedia.org/wiki/Extended_detection_and_response |
+| QA-14 | read | MITRE ATT&CK enterprise matrix | https://attack.mitre.org/matrices/enterprise/ |
+| QA-15 | read | Wikipedia: split tunneling | https://en.wikipedia.org/wiki/Split_tunneling |
+| QA-15 | read | WireGuard | https://www.wireguard.com/ |
+| QA-15 | read | NIST SP 800-207: zero trust architecture | https://csrc.nist.gov/pubs/sp/800/207/final |
+| QA-16 | practice | HashiCorp: get started with Terraform on AWS | https://developer.hashicorp.com/terraform/tutorials/aws-get-started |
+| QA-16 | read | AWS docs: Amazon EC2 concepts | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html |
+| QA-17 | read | Wikipedia: content delivery network | https://en.wikipedia.org/wiki/Content_delivery_network |
+| QA-17 | read | Wikipedia: denial-of-service attack | https://en.wikipedia.org/wiki/Denial-of-service_attack |
+| QA-17 | read | OWASP: web application firewall | https://owasp.org/www-community/Web_Application_Firewall |
+| QA-17 | read | Akamai TechDocs | https://techdocs.akamai.com/home |
+| QA-17 | read | Wikipedia: Akamai Technologies | https://en.wikipedia.org/wiki/Akamai_Technologies |
+| CS-19 | read | Linux kernel docs: the kernel's command-line parameters | https://docs.kernel.org/admin-guide/kernel-parameters.html |
+| CS-19 | read | Linux kernel docs: building and installing a kernel (admin guide README) | https://docs.kernel.org/admin-guide/README.html |
+| CS-19 | read | Linux kernel docs: bisecting a regression | https://docs.kernel.org/admin-guide/bug-bisect.html |
+| CS-19 | read | Linux kernel docs: ramfs, rootfs and initramfs | https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html |
+| CS-19 | read | Linux kernel docs: how the development process works (releases, stable and LTS) | https://docs.kernel.org/process/2.Process.html |
+| CS-19 | read | Wikipedia: booting process of Linux | https://en.wikipedia.org/wiki/Booting_process_of_Linux |
+| CS-20 | read | Linux Device Drivers, 3rd edition (free book) | https://lwn.net/Kernel/LDD3/ |
+| CS-20 | read | Linux kernel docs: the device model | https://docs.kernel.org/driver-api/driver-model/overview.html |
+| CS-20 | read | Linux kernel docs: how to write Linux PCI drivers | https://docs.kernel.org/PCI/pci.html |
+| CS-20 | read | Linux kernel docs: dynamic DMA mapping guide | https://docs.kernel.org/core-api/dma-api-howto.html |
+| CS-20 | read | Linux kernel docs: generic IRQ handling | https://docs.kernel.org/core-api/genericirq.html |
+| CS-20 | read | Bootlin: Linux kernel and driver development training slides (PDF) | https://bootlin.com/doc/training/linux-kernel/linux-kernel-slides.pdf |
+| CS-20 | read | The Linux Kernel Module Programming Guide | https://sysprog21.github.io/lkmpg/ |
+| CS-20 | read | Linux kernel docs: ACPI support | https://docs.kernel.org/firmware-guide/acpi/index.html |
+| CS-21 | read | Mel Gorman: Understanding the Linux Virtual Memory Manager (free book, PDF) | https://www.kernel.org/doc/gorman/pdf/understand.pdf |
+| CS-21 | read | Linux kernel docs: memory management concepts overview | https://docs.kernel.org/admin-guide/mm/concepts.html |
+| CS-21 | read | Linux kernel docs: memory allocation guide (GFP flags) | https://docs.kernel.org/core-api/memory-allocation.html |
+| CS-21 | read | Linux kernel docs: transparent huge pages | https://docs.kernel.org/admin-guide/mm/transhuge.html |
+| CS-21 | read | Linux kernel docs: /proc/sys/vm settings | https://docs.kernel.org/admin-guide/sysctl/vm.html |
+| CS-22 | read | Linux kernel docs: scaling in the networking stack (RSS, RPS, RFS, XPS) | https://docs.kernel.org/networking/scaling.html |
+| CS-22 | read | Linux kernel docs: NAPI | https://docs.kernel.org/networking/napi.html |
+| CS-22 | read | Linux kernel docs: AF_XDP | https://docs.kernel.org/networking/af_xdp.html |
+| CS-22 | read | Wikipedia: Express Data Path (XDP) | https://en.wikipedia.org/wiki/Express_Data_Path |
+| CS-22 | read | Monitoring and tuning the Linux networking stack: receiving data | https://blog.packagecloud.io/monitoring-tuning-linux-networking-stack-receiving-data/ |
+| CS-23 | read | Linux kernel docs: bug hunting (reading an oops) | https://docs.kernel.org/admin-guide/bug-hunting.html |
+| CS-23 | read | Linux kernel docs: tainted kernels | https://docs.kernel.org/admin-guide/tainted-kernels.html |
+| CS-23 | read | Linux kernel docs: lockdep design | https://docs.kernel.org/locking/lockdep-design.html |
+| CS-23 | read | Linux kernel docs: KCSAN | https://docs.kernel.org/dev-tools/kcsan.html |
+| CS-23 | read | Linux kernel docs: dynamic debug | https://docs.kernel.org/admin-guide/dynamic-debug-howto.html |
+| CS-23 | read | Linux kernel docs: netconsole | https://docs.kernel.org/networking/netconsole.html |
+| CS-23 | read | Linux kernel docs: magic SysRq key | https://docs.kernel.org/admin-guide/sysrq.html |
+| CS-23 | read | Brendan Gregg: Linux eBPF tracing tools | https://www.brendangregg.com/ebpf.html |
+| CS-23 | read | crash utility home page | https://crash-utility.github.io/ |
+| CS-23 | read | bpftrace on GitHub (with the one-liner tutorial) | https://github.com/bpftrace/bpftrace |
+| CS-24 | read | Linux kernel docs: booting AArch64 Linux | https://docs.kernel.org/arch/arm64/booting.html |
+| CS-24 | read | Linux kernel docs: ACPI on Arm systems | https://docs.kernel.org/arch/arm64/arm-acpi.html |
+| CS-24 | read | Linux kernel docs: memory layout on AArch64 (page sizes) | https://docs.kernel.org/arch/arm64/memory.html |
+| CS-24 | read | Linux kernel docs: memory barriers | https://docs.kernel.org/core-api/wrappers/memory-barriers.html |
+| CS-24 | read | Wikipedia: AArch64 | https://en.wikipedia.org/wiki/AArch64 |
+| CS-24 | read | Arm SystemReady on GitHub (compliance test suites) | https://github.com/ARM-software/arm-systemready |
+| CS-25 | read | Linux kernel docs: RAS (reliability, availability, serviceability) | https://docs.kernel.org/admin-guide/RAS/main.html |
+| CS-25 | read | Linux kernel docs: PCI Express AER | https://docs.kernel.org/PCI/pcieaer-howto.html |
+| CS-25 | read | Wikipedia: IPMI | https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface |
+| CS-25 | read | DMTF: Redfish standard | https://www.dmtf.org/standards/redfish |
+| CS-25 | read | Wikipedia: UEFI | https://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface |
+| CS-26 | read | perlintro: a brief introduction to Perl | https://perldoc.perl.org/perlintro |
+| CS-26 | read | Learn Perl in Y minutes | https://learnxinyminutes.com/perl/ |
+| CS-27 | read | Beej's Guide to C Programming (free) | https://beej.us/guide/bgc/ |
+| CS-27 | read | cppreference: C reference | https://en.cppreference.com/c |
+| CS-27 | read | Clang: AddressSanitizer | https://clang.llvm.org/docs/AddressSanitizer.html |
+| CS-27 | read | Linux kernel docs: why volatile should not be used | https://docs.kernel.org/process/volatile-considered-harmful.html |
+| CS-27 | read | Linux kernel docs: coding style | https://docs.kernel.org/process/coding-style.html |
+| CS-27 | read | Linux kernel docs: KUnit getting started | https://docs.kernel.org/dev-tools/kunit/start.html |
+| QA-18 | read | stress-ng on GitHub | https://github.com/ColinIanKing/stress-ng |
+| QA-18 | read | fio documentation | https://fio.readthedocs.io/en/latest/fio_doc.html |
+| QA-18 | read | iperf3 on GitHub | https://github.com/esnet/iperf |
+| QA-18 | read | Arm SBSA architecture compliance suite on GitHub | https://github.com/ARM-software/sbsa-acs |
+| QA-18 | read | Linux kernel docs: RAS | https://docs.kernel.org/admin-guide/RAS/main.html |
+| QA-19 | read | cloud-init documentation | https://docs.cloud-init.io/en/latest/ |
+| QA-19 | read | iPXE: open source boot firmware | https://ipxe.org/ |
+| QA-19 | read | Wikipedia: Preboot Execution Environment (PXE) | https://en.wikipedia.org/wiki/Preboot_Execution_Environment |
+| QA-19 | read | Kickstart documentation | https://pykickstart.readthedocs.io/en/latest/kickstart-docs.html |
+| QA-19 | read | Linux kernel docs: kernel module signing | https://docs.kernel.org/admin-guide/module-signing.html |
+| QA-19 | read | shim UEFI loader on GitHub | https://github.com/rhboot/shim |
+| QA-19 | read | dracut man page (building an initramfs) | https://man7.org/linux/man-pages/man8/dracut.8.html |
+| QA-19 | read | Packer documentation | https://developer.hashicorp.com/packer/docs |
+| QA-20 | read | KernelCI documentation | https://docs.kernelci.org/ |
+| QA-20 | read | Linaro testing and automation (LKFT) | https://www.linaro.org/services/testing-automation |
+| QA-20 | read | Linux Test Project documentation | https://linux-test-project.readthedocs.io/en/latest/ |
+| QA-20 | read | LAVA documentation | https://docs.lavasoftware.org/lava/ |
+| QA-20 | read | syzkaller on GitHub | https://github.com/google/syzkaller |
+| QA-20 | read | Linux kernel docs: KTAP result format | https://docs.kernel.org/dev-tools/ktap.html |
+| QA-20 | read | Intel LKP tests on GitHub | https://github.com/intel/lkp-tests |
+| QA-21 | read | Brendan Gregg: the USE method | https://www.brendangregg.com/usemethod.html |
+| QA-21 | read | Brendan Gregg: Linux perf examples | https://www.brendangregg.com/perf.html |
+| QA-21 | read | Brendan Gregg: flame graphs | https://www.brendangregg.com/flamegraphs.html |
+| QA-21 | read | perf wiki: tutorial | https://perfwiki.github.io/main/tutorial/ |
+| QA-21 | read | mmtests on GitHub | https://github.com/gormanm/mmtests |

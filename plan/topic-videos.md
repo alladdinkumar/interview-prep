@@ -47,6 +47,7 @@ topic with `python webapp/tools/build_videos.py <id>`; delete a row if a video t
 | AL-5 | TbbSJrY5GqQ | Apna College | Binary Search Algorithm - Iterative and Recursive Method / [Theory + Code] with Example |
 | AL-5 | 0Hwpzd-bSck | Coder Army | Lecture 22: Binary Search with Theory and Code |
 | AL-5 | C46QfTjVCNU | Jenny's Lectures CS IT | 7.1 Linear Search Algorithm / Linear Search in C / Data Structures Tutorials |
+| AL-5 | ZT8447mEGEA | CodeMade | 08 loop invariants and binary search york university |
 | AL-6 | x_3FKTDkGT8 | Jenny's Lectures CS IT | C_62 Strings in C - part 1 / C programming tutorials |
 | AL-6 | MOSjYaVymcU | Apna College | Strings & Character Arrays in C++  -  Part 1 / DSA Placement Series |
 | AL-6 | lPied7jsfkQ | Gate Smashers | Encoding Schemes / ASCII, ISCII & Unicode / CBSE Class XI |
@@ -657,6 +658,84 @@ topic with `python webapp/tools/build_videos.py <id>`; delete a row if a video t
 | DS-41 | lZ5QuFLCVn0 | Aced (formerly Exponent) | System Design Interview - Design a Distributed LRU Cache (Full mock interview with Sr. MAANG SWE) |
 | DS-41 | 81h8O-0U5oo | codestorywithMIK | LRU Cache / Brute Force / Optimal / Detailed / Leetcode 146 |
 | DS-41 | NDpwj0VWz1U | Nick White | LeetCode 146. LRU Cache (Algorithm Explained) |
+| CS-19 | XpFsMB6FoOs | ByteByteGo | How Does Linux Boot Process Work? |
+| CS-19 | 9vU8JSCrkF0 | InitZero | Linux Boot Explained: GRUB, initramfs & the First Process |
+| CS-19 | APQY0wUbBow | DenshiVideo | How to compile a custom Linux kernel |
+| CS-19 | P0PQDBmG83Y | Signal Titans | Git Found 1 Change Among 10,928 Linux Revisions in ~14 Steps |
+| CS-19 | QmBk_eYGGjE | benjamincburns | Finding regressions super fast with git bisect |
+| CS-20 | VPKvivKfo1s | Embedded Linux Insights | How the Linux Kernel Probes Your Device Drivers |
+| CS-20 | juGNPLdjLH4 | LiveOverflow | How Do Linux Kernel Drivers Work? - Learning Resource |
+| CS-20 | 3ic61kJNEQ0 | The Linux Foundation | Overview of PCI(e) Subsystem - Kishon Vijay Abraham, Texas Instruments |
+| CS-20 | TvCIYpJ_QGw | The Linux Foundation | Demystifying PCI Interrupts: Understanding MSI/MSI‑X in Linux - Shradha Gupta, Microsoft |
+| CS-20 | BDYbR1S9oHE | Johannes 4GNU_Linux | Using DMA in a Linux PCI or PCI Express Driver |
+| CS-20 | YsrZBgRrL58 | TomJNET | IOMMU in 8 Minutes: Translation and Isolation for Devices |
+| CS-20 | kC-SB8k02aE | The Linux Foundation | A Journey into Linux Interrupt Handling Bottom Halves - Allen Pais, Microsoft |
+| CS-21 | CzZZYaJDmbE | Mahi | Memory Allocation in Linux (Buddy System + Slab Allocator) |
+| CS-21 | xABjwXySAOU | Deep Linux | Linux Memory Organization: Zones, Partitioning, and the Buddy System |
+| CS-21 | yAnOHVUDplE | Deep Linux | Linux Memory Reclaim |
+| CS-21 | 4yXl-7Zc-dU | SystemDR - Scalable System Design | How the Linux OOM Killer Works / Algorithm, Scoring, and How to Prevent OOM Events |
+| CS-21 | ezq8tIMkPB0 | Hussein Nasser | How Huge Pages Work in Linux |
+| CS-21 | pZghXbeCH5s | Kernel Recipes | Kernel Recipes 2017 - 20 years of Linux virtual memory - Andrea Arcangeli |
+| CS-22 | 3Ij0aZRsw9w | DevOpsDays Tel Aviv | How Linux processes your network packet - Elazar Leibovich |
+| CS-22 | 9I5X5s0netI | TomJNET | Inside the Linux Network Stack: From Socket to NIC |
+| CS-22 | xsHZH3ReCHc | TomJNET | How a NIC Works: RX, TX, DMA and Interrupts |
+| CS-22 | DLUHLwaduzU | The Linux Foundation | In the Kernel Trenches: Mastering Ethernet Drivers on Linux - Maxime Chevallier, Bootlin |
+| CS-22 | CuGodqlEa4Q | SystemDR - Scalable System Design | How XDP Works: Kernel Hooks, NIC Drivers, and Zero-Copy Packet Processing |
+| CS-22 | XpBzEq1MwI8 | Linux Plumbers Conference | LPC2018 - eBPF / XDP Based Firewall and Packet Filtering |
+| CS-23 | FdNIiQxwJuk | The Linux Foundation | Mentorship Session: Linux Kernel Debugging Tricks of the Trade |
+| CS-23 | 2ff-7UTg5rE | Kernel Recipes | Kernel Recipes 2017 - Understanding the Linux Kernel via Ftrace - Steven Rostedt |
+| CS-23 | j0UPYPUVgvQ | Kernel Recipes | Kernel Recipes 2015 - Kernel dump analysis - by Adrien Mahieux |
+| CS-23 | MCdwJiN1tRc | Austin's BSP Lab | [Linux kernel] kernel debugging using crash-utility |
+| CS-23 | 93aHXYqZmU0 | DevConf | An introduction to bpftrace tracing language - DevConf.CZ 2020 |
+| CS-23 | -JxEUKE--RA | Michael Mullin | A Gentle Introduction to BPF using bpftrace |
+| CS-24 | d-8M6Rks860 | Bit Byte Talks | x86vsARM difference explained for Beginners |
+| CS-24 | aQhhAwQC9DE | ArchAdept | Arm Barriers 101: Arm's weakly-ordered memory model |
+| CS-24 | 2I8OHacills | The Xen Project | Arm's Weakly-Ordered Memory Model and Barrier Requirements - Ash Wilding, Amazon |
+| CS-24 | c592IkfWp7w | LinaroOrg | BUD17-201 ARM Server Standards: The Next Generation |
+| CS-24 | f7U-iFaxanQ | UEFIForum | Integrate Arm SystemReady Band - UEFI and ACPI Compliance for Better Quality and Faster Debug |
+| CS-24 | jBnFCB-E8G4 | OpenInfra Foundation | The Progress for Cloud Computing on Arm architecture |
+| CS-25 | ju4fLwcOO3Q | remote_riches | BMC Firmware Explained 🔥 / OpenBMC, Redfish, IPMI & Server Management |
+| CS-25 | OMyKu6El-BA | Sealevel Systems | What is IPMI, and how is it used? |
+| CS-25 | nBCjuuOjxRQ | The Linux Foundation | IPMI is Dead, Long Live Redfish - Cornec Bruno, HPE |
+| CS-25 | -V3VhP-MUwE | Diego Sandoval | UEFI boot explained (for Linux users) |
+| CS-25 | MQeB_EoZr_c | SUSE Labs | Joey Lee: The Inner Workings of Shim Bootloader |
+| CS-26 | 74_7LrRe5DI | Fireship | Perl in 100 Seconds |
+| CS-26 | WEghIXs8F6c | Derek Banas | Perl Tutorial |
+| CS-26 | tD-KwGxTVhQ | UNSW eLearning | COMP2041/COMP9041 - Regular Expressions in Perl |
+| CS-26 | MswsMqjCKIY | theurbanpenguin | Learning PERL |
+| CS-27 | 2ybLD6_2gKM | Low Level | you will never ask about pointers again after watching this video |
+| CS-27 | ZNjg_7nxsz4 | Jordan West | Pointers, visually explained / Code Words |
+| CS-27 | mGRjHN3PvkQ | xyve | Catching MEMORY errors IN C (Address Sanitizer) |
+| CS-27 | w3_e9vZj7D8 | Eskil Steenberg | Advanced C: The UB and optimizations that trick good programmers. |
+| CS-27 | F4LrTLFeq4I | Galois | Galois, Inc. Tech Talk: Linux-Kernel Memory Ordering: Help Arrives At Last! (Paul E. McKenney) |
+| CS-27 | 78gioY7VYxc | linux.conf.au | "KUnit - Unit Testing for the Linux Kernel" - Brendan Higgins (LCA 2020) |
+| QA-18 | U8_VWyUQFvY | Inside the AI Rack | Zero to Server Test Engineer |
+| QA-18 | veDFwA7rmlE | LinaroOrg | SAN19-113 Bake the Firmware Right - Validate ACPI, UEFI and SBBR with Firmware Test Suite |
+| QA-18 | cYBNHl53lhQ | Open Compute Project | OCPREG19 - Arm SBBR and ServerReady Program |
+| QA-18 | TASYaWTkg0U | Lawrence Systems | Linux Storage Benchmarking With FIO |
+| QA-18 | kGaD6KwyihA | Learn Linux TV | How to Test Your Network Speed on Linux with iPerf3 |
+| QA-19 | zQ-TQhmjhuc | Pluralsight | Booting from the network with PXE |
+| QA-19 | 5rKUvR85MKc | Calm Energy Bytes | How PXE Works |
+| QA-19 | 96WB0c7UuGE | DCTekkie | Preparing a classroom - zero touch Ubuntu installation with PXE |
+| QA-19 | exeuvgPxd-E | Learn Linux TV | Getting Started with cloud-init |
+| QA-19 | MOmXqcRfpBI | Red Hat Enterprise Linux | cloud-init / Into the Terminal 49 |
+| QA-19 | OmQRpi3CSjU | KodeKloud | HashiCorp Packer Tutorial: Building Custom Images for AWS, Azure, and Docker |
+| QA-19 | O_aqPJ72p3E | NextDoorNetAdmin | Enrolling a MOK: making Linux work with Secure Boot |
+| QA-20 | uMZQLPpQswo | KernelCI Project | Kernel Testing Frameworks and Tools - Shuah Khan, The Linux Foundation |
+| QA-20 | KD0Hk6PghPw | The Linux Foundation | Kernel CI – How Far Can It Go? - Nikolai Kondrashov, Red Hat |
+| QA-20 | VnlPmQ1I6hA | The Linux Foundation | Large Scale Deployments for Automated Kernel Testing - Dave Pigott, Linaro |
+| QA-20 | hS382L6EYrE | LinaroOrg | LAVA - The Linaro Automated Validation Architecture Presentation by Dave Pigott |
+| QA-20 | KaQ99yweR2U | FOSDEM | Linux Test Project introduction |
+| QA-20 | qrBVXxZDVQY | The Linux Foundation | Syzbot and the Tale of Thousand Kernel Bugs - Dmitry Vyukov, Google |
+| QA-20 | y7xlzT7gatA | The Kernel Log | Linux Kernel Testing Essentials: Kselftest vs. KUnit |
+| QA-20 | LQUGxewY1GI | linux.conf.au | "How to write your first kernel selftest" - Michael Ellerman (LCA 2021 Online) |
+| QA-20 | qLexl0RxIX4 | Kernel Recipes | Kernel Recipes 2022 - Test-driven kernel releases |
+| QA-21 | FJW8nGV4jxY | Brendan Gregg | Linux Performance Tools, Brendan Gregg, part 1 of 2 |
+| QA-21 | ZdVpKx6Wmc8 | Brendan Gregg | Linux Performance Analysis in 60 seconds |
+| QA-21 | K9w2cipqfvc | Deirdré Straughan | Performance Analysis: The USE Method |
+| QA-21 | VMpTU15rIZY | GOTO Conferences | Visualizing Performance - The Developers’ Guide to Flame Graphs • Brendan Gregg • YOW! 2022 |
+| QA-21 | M6ldFtwWup0 | dolastack devops | Introduction to Perf - Linux Performance Analysis |
+| QA-21 | fhBHvsi0Ql0 | USENIX | LISA19 - Linux Systems Performance |
 | LD-1 | T8f4ajtFU9g | CodeBeauty | Relationship between Virtual Functions, Pure Virtual Functions and Abstract Classes in OOP explained |
 | LD-1 | oIV2KchSyGQ | The Cherno | Virtual Functions in C++ |
 | LD-1 | x8T0eSPeydA | Jenny's Lectures CS IT | Classes and Objects in C++ / OOP Concepts / C++ Programming Course for Beginners / Lecture78 |
@@ -747,6 +826,109 @@ topic with `python webapp/tools/build_videos.py <id>`; delete a row if a video t
 | LD-15 | _GdGuYpZmEg | CodeNCode | L03: Logging Framework/ Low Level Design |
 | LD-15 | XPzZ4f674kw | Khauf se coder - System Design Interviews | Design Logger Low Level Design in Java / lld / MAANG Interview |
 | LD-15 | RljSBrZeJ3w | The Tech Granth | System Design Logging Framework /  Implementing Logger / System Design Interview Low Level/ logging |
+| CS-10 | 2beOYY4S0B8 | Ben Dicken | How Operating Systems ACTUALLY work (kernel mode vs. user mode) |
+| CS-10 | 2ZqlgKeTjCQ | corebyteitlab | 5.1.0 Windows 11 OS Fundamentals Class 1: Kernel, Driver, Service, Process / CoreByteITLab |
+| CS-10 | 5CbQF52U-F0 | Tech69 | Windows Internals Part29: Creating Asynchronous IOCTL IRP |
+| CS-10 | uPxO-6N00NI | Malthe Bang Norengaard | Windows Kernel Driver: Read/Write Communication Demo |
+| CS-10 | Gf-dwrwVcMs | Dave's Garage | Windows:  Under the Covers - From Hello World to Kernel Mode by a Windows Developer |
+| CS-10 | 6ZPdbHJH_2g | NDC Conferences | Writing a Windows Kernel Driver in an hour or two - Pavel Yosifovich - NDC Toronto 2026 |
+| CS-11 | IkJdGxYLLFY | Tech69 | Windows Internals Part86: MiniFilters Introduction |
+| CS-11 | gNMHVcvY8_A | Tech69 | Windows Internals Part88: MiniFilter - Registering Operation Callbacks |
+| CS-11 | 72RShf52yc0 | Mid-2000s Throwback | Neal Christiansen - Inside File System Filter, part I |
+| CS-11 | cooIWMFZOV4 | Patrick Sacchet | Security Tool Development - CSC 842 - Minifilter-Driver |
+| CS-11 | lZKsiLtHCrk | Tech69 | Windows Internals Part90: MiniFilter Communication Ports |
+| CS-12 | uDBpDOI5Zik | Alchemy | Windows Internals #2: Exploring APC, IRQL & Thread DPC |
+| CS-12 | pMPyT13jzwk | OS_Security | System Memory Pools in Windows [PER] |
+| CS-12 | i1DcI4pMLd0 | Windows Internals And Debugging | Memory Leak Identification and Confirmation Using Perfmon |
+| CS-12 | fGP6VHxqkIM | BitLemon | Virtual Memory Explained (including Paging) |
+| CS-13 | l85AQAV4HuI | Pentester Academy TV | WinDbg: User and Kernel Mode Debugging: Windows Debuggers: |
+| CS-13 | wdHLuB4lkgg | URTechDotCa | WinDbg Crash Analyzer - Find Root Cause of Windows Blue Screen / Green Screen |
+| CS-13 | _VwIDD9xngM | Britec09 | How to use Windows Driver Verifier Manager to Troubleshoot & Identify Driver Issues |
+| CS-13 | xdQhd6ByFVQ | NinjaOne IT Tech Tips | How to Debug Crash Dumps Using WinDbg in Windows 10 |
+| CS-13 | j4zUqyrYAQU | Austin's BSP Lab | Crash dump Analysis (crash-utility): Good material to learn Linux Device Drivers |
+| CS-14 | -i_xAF7JqyA | Pavel Yosifovich | Introduction to ETW |
+| CS-14 | xEp8w1MgFPk | Security Central | Windows Telemetry Explained Simply - Event Logs, ETW, AMSI, Sysmon, EDR, SIEM |
+| CS-14 | 6kRzhtsuI24 | House of Cyber Security | Sysmon (System Monitor) |
+| CS-14 | ZegWr7sqrIc | Cyber Shield | Sysmon Event IDs Every SOC Analyst Must Know / SOC Essentials |
+| CS-14 | t2qx0xTDnCI | FluxSec | Event Tracing for Windows Threat Intelligence for a Rust EDR |
+| CS-15 | 6zl6Yj9K5b4 | Renegade Bit | ARM vs x86: The True CPU Architecture War |
+| CS-15 | 7xWaijDmKDY | AltRepo | CPU Architectures Explained |
+| CS-15 | wiSwGRjJN-w | Mythili Vutukuru | Virtualization and Cloud Computing Lecture 4: Hardware-assisted CPU virtualization in KVM/QEMU |
+| CS-16 | NDXYpR_m1CU | The Linux Foundation | Linux Kernel Debugging: Going Beyond Printk Messages - Sergio Prado, Embedded Labworks |
+| CS-16 | ZIKuDM_RIW8 | Kernel Recipes | Kernel Recipes 2023 - Panic Attack  – a discussion about kdump, panic notifiers, graphics |
+| CS-16 | Tl4rC-TTmv4 | Linux Plumbers Conference | Debian Official Debug Kernel for All? - Yunseong Kim, Seonghee Jin |
+| CS-16 | qJMdveQMChU | Technology and Coding Enthusiasts | Course Mastering the Linux Kernel Part XXII / Kernel testing: kselftest and KUnit explained |
+| CS-16 | kV8mM55Wbyg | How To Be a Contributor | Understand Linux Kernel Internal 0001 : Do ftrace Hook the vfs_write with crash utility |
+| CS-16 | B7T8EUETmFM | SUSE Labs | Jiri Wiesner Writing debugging modules |
+| CS-17 | f6kdp27TYZs | Google for Developers | Google I/O 2012 - Go Concurrency Patterns |
+| CS-17 | -xEycsoGoA8 | Mario Carrion | Learning Golang: Introduction to Concurrency Patterns, goroutines and channels |
+| CS-17 | qyM8Pi1KiiM | Kantan Coding | Master Go Programming With These Concurrency Patterns (in 40 minutes) |
+| CS-17 | wiU4ssdJAfI | Matthew Sanabria | Go Concurrency Concepts - Goroutines, WaitGroups, and Channels |
+| CS-17 | HMy4yTxcqUY | ParsaTube | Golang Concurrency, Channels, Goroutines, What I know about them? |
+| CS-18 | PNhq_4d-5ek | TechWorld with Nana | Bash Scripting Tutorial for Beginners |
+| CS-18 | 0kux5-EtLZU | KodeKloud | Shell Scripting for Beginners: For Loops |
+| CS-18 | SPwyp2NG-bE | NetworkChuck | you need to learn BASH Scripting RIGHT NOW!! // EP 1 |
+| CS-18 | tK9Oc6AEnR4 | freeCodeCamp.org | Bash Scripting Tutorial for Beginners |
+| CS-18 | KRC6jGT_L5k | DheerajTechInsight | Bash Scripting for DevOps: Automation with If, Loops & Functions / Linux Shell Scripting |
+| CS-18 | ncDLoxBkny8 | Calina Dev | Arithmetic in Shell Scripting / Master Bash Expressions for Ethical Hacking & Automation |
+| QA-7 | 16FI1-d2P4E | JetBrains | C++ Unit Testing with Google Test Tutorial |
+| QA-7 | gqe6eo2-9_Q | Smok Code | C++ testing with mocks is EASY and awesome! |
+| QA-7 | MwoAM3sznS0 | CppCon | Back to Basics: Unit Testing in C++ - Dave Steffen - CppCon 2024 |
+| QA-7 | Ycl1ocm8xog | Eric Nantel 🇨🇦 | CMake Examples / Episode 04 / C++ Unit Testing (CTest + GoogleTest) |
+| QA-7 | mdkVnmj32ZQ | Coding with Mat | Using CMake's CTest to create and run all your C++ tests |
+| QA-8 | kaD54VXxGrI | Computerphile | Fuzzing Programs to Find Bugs - Computerphile |
+| QA-8 | 17ebHty54T4 | TechRepublic | Fuzzing (fuzz testing) 101: Lessons from cyber security expert Dr. David Brumley |
+| QA-8 | m42dHpHQ43Q | Linux.conf.au 2013 -- Canberra, Australia | Trinity: A Linux kernel fuzz tester (and then some) |
+| QA-8 | 6R6IZBY9Sxo | Black Hat | Black Hat USA 2002 - Application Testing Through Fault Injection Techniques |
+| QA-9 | YG4jexlSAjc | The Cherno | BENCHMARKING in C++ (how to measure performance) |
+| QA-9 | dO-j3qp7DWw | CppCon | CppCon 2017: John Farrier “Performance Benchmarking with Celero” |
+| QA-9 | 7LR_t0kQjTI | i learned today | What Are Flame Graphs / How Flame Graph Works / CPU Profiling / Example / Explanation / profiling |
+| QA-9 | D53T1Ejig1Q | USENIX | USENIX ATC '17: Visualizing Performance with Flame Graphs |
+| QA-10 | CH-I5Y8QL1g | Robot Framework | RoboCon 2024 Tutorial - Creating a Web Testing Framework with Robot Framework and Browser Library |
+| QA-10 | l1RyeSSmR_o | Automation Learning - SDET | Robot Framework With Selenium and Python / Tutorial 3 / How to use  Suite Test Setup and Teardown |
+| QA-10 | AT88R6DqVas | SDET- QA | Part 24- Parallel Test Execution in Robot Framework / Selenium with Python |
+| QA-11 | t2txQPKaNAE | Network Insight: The Visual Age | Technology Brief : Cloud Security - Introducing Secure Web Gateways |
+| QA-11 | _auCivaepvU | SOC Experts | SOC Experts - SOC Training - Content Security - 07 Web Gateway (URL Filtering) |
+| QA-11 | UlHTR_CIeCM | IT LEARNING LABS | 24- FortiGate NSE Study Guide – DNS Filtering vs Web Content Filtering |
+| QA-11 | xxFOMUzRo6w | Perimeter 81 | SWG Webinar: Benefits of URL vs DNS Filtering (Part 3) |
+| QA-11 | nZuAfMFDLxw | netsums | Palo Alto Firewall - Security Policy Rules [2023] |
+| QA-11 | o_vyfo3Hw0Y | Gate Smashers | Lec-93: What is Firewalls and How it Works / Packet Filtering firewall explained in Hindi Part-1 |
+| QA-12 | S0-vsjhPDN0 | Lawrence Systems | Suricata Network IDS/IPS Installation, Setup, and How To Tune The Rules & Alerts on pfSense 2020 |
+| QA-12 | 2lM560vlY28 | Akamai Developers | Intrusion Detection with Suricata / Blue Team Series with Hackersploit |
+| QA-12 | M03AVdfFZsA | Dr Josh Stroschein - The Cyber Yeti | NullMixer Network Detection - Crafting Custom IDS Rules with Suricata |
+| QA-12 | dWKycmDGwSY | Digital Eselsa | Suricata IDS Practical Lab / Configure, Create Rules & Detect Network Attacks |
+| QA-12 | ouZrUlE1J4s | Mohamad Saffarini | Suricata IDS Rules on windows |
+| QA-12 | aoqfseSLh_g | Foothold | Suricata IDS — Catch Attacks on the Wire with Rules |
+| QA-13 | WI3C3stHtcI | John Hammond | Hunting for Hackers with Sigma Rules |
+| QA-13 | VNp35Uw_bSM | IBM Technology | Cybersecurity Threat Hunting Explained |
+| QA-13 | 3BpIhbsDR_I | OALabs | Introduction to YARA Part 1 - What is a YARA Rule |
+| QA-13 | J7e74QLVxCk | SANS Digital Forensics and Incident Response | The Cycle of Cyber Threat Intelligence |
+| QA-13 | jHz8fD9TqZw | Insane Cyber | How to Write Yara Binary Pattern Matching Rules to Enhance Threat Hunting and Cybersecurity Ops |
+| QA-13 | fYYafjsIUuY | IBM Product Hub | How to Manage YARA and Sigma Rules in IBM QRadar |
+| QA-14 | 55GaIolVVqI | IBM Technology | What is Endpoint Detection and Response (EDR)? |
+| QA-14 | wQgLFylLzl0 | TechTransformation | Endpoint Detection and Response (EDR) and Mitre ATT&CK Framework |
+| QA-14 | PlFCMyqU2-U | Simplilearn | What Is Endpoint Detection And Response (EDR) / How EDR Works? / Cybersecurity Tutorial /Simplilearn |
+| QA-14 | dKNjwxpHusg | Heimdal® | What Is EDR? Endpoint Detection and Response Explained |
+| QA-14 | ifTGob_Fam8 | Computing & Coding | What is EDR or Endpoint Detection and Response? |
+| QA-14 | SFFdbeogLFc | The CISO Perspective | What is XDR vs EDR vs MDR?  Breaking down Extended Detection and Response |
+| QA-15 | krESGcgIewU | Hemant Sajwan | VPN Full Tunnel vs Split Tunnel |
+| QA-15 | MyjRZ-y5Tco | Cisco | Cisco Tech Talk: Traffic Flow Comparison Between Full-Tunnel and Split-Tunnel Modes in PPTP VPN |
+| QA-15 | RHFUE6vBR4E | Blackburn in Tech | VPNs Explained: GRE, IPSec, SSL VPN, Split Tunnel vs Full Tunnel |
+| QA-15 | 25maiR0IeRw | F5 DevCentral Community | VPN Split Tunneling: The Benefits and Risks |
+| QA-15 | XeaWOkc5loM | TechTransformation | Zero Trust Network Access (ZTNA) vs Virtual Private Networking (VPN) |
+| QA-15 | IYmXPF3XUwo | NetworkChuck | the END of VPNs?! |
+| QA-16 | a3vVUiLzm8w | John Hammond | Infrastructure as Code with Terraform & AWS |
+| QA-16 | zWw2wuiKd5o | IBM Technology | What is Infrastructure as Code? |
+| QA-16 | POPP2WTJ8es | TechWorld with Nana | What is Infrastructure as Code? Difference of Infrastructure as Code Tools |
+| QA-16 | 0Nd9-fLtrRA | HashiCorp, an IBM Company | Test Driven Delivery of Infrastructure-As-Code |
+| QA-16 | 8kD8JvczHjM | Microsoft Developer | Learn Live - Control and govern your Azure environment by deploying your infrastructure as code |
+| QA-16 | SLB_c_ayRMo | freeCodeCamp.org | Terraform Course - Automate your AWS cloud infrastructure |
+| QA-17 | RI9np1LWzqw | ByteByteGo | What Is A CDN? How Does It Work? |
+| QA-17 | Bsq5cKkS33I | IBM Technology | What is a Content Delivery Network (CDN)? |
+| QA-17 | eXBJXJBAopM | Cloudflare | How CDNs Can Improve Mobile Application Performance |
+| QA-17 | ouqqU0FJjhQ | Gate Smashers | Lec-4 : Content Delivery Network (CDN) / How it works |
+| QA-17 | nhhfSBm6v4A | PowerCert Animated Videos | CDN - Content Delivery Network - Explained |
+| QA-17 | q1jxq5wUXbw | Praveen Reddy Learnings | System Design #10: How CDN Works: DNS, Edge Caching & Origin Servers |
 | SD-1 | i7twT3x5yv8 | ByteByteGo | System Design Interview: A Step-By-Step Guide |
 | SD-1 | L9TfZdODuFQ | Aced (formerly Exponent) | How to Answer System Design Interview Questions (Complete Guide) |
 | SD-1 | Ru54dxzCyD0 | Hello Interview | How to Prepare for System Design Interviews w/ Meta Staff Engineer |
